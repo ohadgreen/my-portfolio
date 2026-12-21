@@ -1,7 +1,7 @@
 # Ohad Green — Personal Portfolio Site: Design
 
 Date: 2026-12-21
-Status: draft v2 (Ohad's answers to the review folded in), awaiting approval
+Status: draft v3 (adds X-Caps as third project), awaiting approval
 
 ## 1. Intent and why
 
@@ -16,12 +16,13 @@ and **potential clients** with a business problem, in roughly equal measure.
 Success means a visitor gets in touch by **email or LinkedIn**, or goes to
 **GitHub** to look deeper.
 
-The two live demo projects are the proof of what he can do:
+Three projects are the proof of what he can do: two live, one in progress:
 
 | Project | What it shows | Links |
 |---|---|---|
 | **YT Sentimentor** | Backend/system depth: LLM-based sentiment toward a chosen subject across YouTube comments, plus day-by-day trend. Java 21 / Spring Boot microservices, ActiveMQ, Spring AI + OpenAI, MongoDB, React/Vite, Docker Compose on Hetzner with CI auto-deploy, Prometheus/Grafana. | Live: https://ytsentimentor.com/ (Google sign-in required) · Source: https://github.com/ohadgreen/sentimentor-3m |
 | **Spot My Kid** | Shipping a real product to real users: Chrome extension (MV3) that watches WhatsApp group albums and finds photos of your own child with on-device face recognition (SCRFD + ArcFace ONNX models via WASM). Nothing is uploaded; nothing is sent without a keystroke. English + Hebrew (RTL). | Chrome Web Store: https://chromewebstore.google.com/detail/spot-my-kid/hfgjpjadfihoccdaddiodopeepcpdjeo · Source: https://github.com/ohadgreen/WA-Face-Detector |
+| **X-Caps** *(in progress)* | Two-sided marketplace design and a production-grade backend: an athlete (or tourist) at a spot finds a nearby photographer/drone operator, books a 15-minute session, gets a watermarked preview, and pays to unlock the full footage. Backend complete (phases 1–4): NestJS, Postgres + PostGIS geo-search, Redis, BullMQ worker + scheduler, ffmpeg preview/watermark pipeline, presigned S3/MinIO uploads, SMS OTP login, Expo push, Hebrew/English, concurrency-tested booking (12 racing requests on 2 slots → exactly 2). Mobile app not built yet; payments (#5) not built. | Source: `ohadgreen/ACS-Backend` (public? see section 12). No live demo. |
 
 Source material for content:
 
@@ -30,6 +31,8 @@ Source material for content:
   (plus `DEVELOPMENT.md`, `DEPLOY.md` in the same repo)
 - Spot My Kid README and screenshots: `C:\Users\ohad.green_novidea\code\face-recog-extension\class-photo-filter\classphotos\README.md`,
   `C:\Users\ohad.green_novidea\code\face-recog-extension\class-photo-filter\screenshots\` (incl. `store/` and `SMK-notification.png`)
+- X-Caps: `C:\Users\ohad.green_novidea\code\ACS\Backend\AGENTS.md` (current state, conventions, known gaps),
+  `photographer-app-design.md` (product design and flows) and `docs/superpowers/specs/` in that repo
 - Profile photo: `source-assets/profile.webp` in this repo (warm, outdoor, colourful background)
 
 ## 2. Positioning (the one idea the site carries)
@@ -49,7 +52,7 @@ Source material for content:
 **Goals**
 - A visitor understands within ~10 seconds who Ohad is, that he is available
   (full-time and freelance, from January 2027), and how to reach him.
-- Both demo projects are presented so a non-technical client gets the "what problem it
+- All three projects are presented so a non-technical client gets the "what problem it
   solves" and an engineer can drill into the architecture.
 - Full **English and Hebrew** versions with a switch; Hebrew is fully right-to-left.
 - Fast, mobile-friendly, accessible, indexed by search engines in both languages.
@@ -58,13 +61,14 @@ Source material for content:
 **Non-goals (v1)**
 - No blog, no CMS, no contact form, no backend, no login.
 - No pricing / rate card.
-- No third project slot designed upfront beyond what the content structure naturally allows.
+- No fourth project slot designed upfront beyond what the content structure naturally allows.
 
 **Anti-goals (failure even if it "works")**
 - Looks like a generic template portfolio.
 - Buzzword soup / skill-bar graphics instead of concrete evidence.
 - Hebrew that reads machine-translated, or broken RTL (mirrored icons, misaligned
   numbers, English fragments in the wrong direction).
+- Presents X-Caps mockups as a working app. They are always captioned as a design concept.
 - Exposes private details: no phone number, no Novidea/customer-confidential details
   beyond CV-level descriptions.
 
@@ -98,6 +102,7 @@ Routes (identical in both languages):
 | `/en/`, `/he/` | Main single-scroll page (sections below). |
 | `/en/projects/sentimentor/`, `/he/projects/sentimentor/` | Sentimentor case study. |
 | `/en/projects/spot-my-kid/`, `/he/projects/spot-my-kid/` | Spot My Kid case study. |
+| `/en/projects/x-caps/`, `/he/projects/x-caps/` | X-Caps case study (in progress). |
 | `/cv/Ohad-Green-CV.pdf` | Downloadable CV (English). |
 
 Main page sections, in order:
@@ -108,10 +113,12 @@ Main page sections, in order:
    building AI-powered products"), availability badge "Open to full-time roles and freelance
    projects · available from January 2027", two buttons: *Get in touch* (→ Contact) and
    *Download CV*.
-3. **Projects** — two cards. Each: visual (Sentimentor: looping screen recording; Spot My Kid:
+3. **Projects** — three cards (Sentimentor, Spot My Kid, X-Caps last). Each: visual (Sentimentor: looping screen recording; Spot My Kid:
    store screenshots, or Ohad's screen recording if he provides one), one client-friendly line about the problem it
    solves, 3–4 key points, tech tags, primary link (live site / Chrome Web Store), *Source on GitHub*, and
-   *Read the case study →*. Sentimentor's live link carries a note: "Sign in with Google to try it".
+   *Read the case study →*. X-Caps carries an **"In progress: backend complete, mobile app in
+   design"** badge and its visual is the concept app screens, captioned **"Design concept"**; it has
+   no live link. Sentimentor's live link carries a note: "Sign in with Google to try it".
 4. **What I can build for you** (for clients) — 3–4 offerings grounded in the CV and demos,
    e.g. backend systems & APIs; AI features (LLM integration, RAG); browser extensions &
    automations; data pipelines/integrations. Each with one line of evidence.
@@ -130,6 +137,38 @@ Case study pages:
 - **Spot My Kid** — adapted from the README: the parent's problem, how it works
   (detect → embed → match, all on-device), privacy design, thresholds/tuning story,
   bilingual/RTL, screenshots, Chrome Web Store link.
+
+- **X-Caps** — the problem (athletes/tourists want footage of themselves without bringing a
+  photographer), how the marketplace works (both sides), backend architecture (geo discovery,
+  slot inventory with `FOR UPDATE SKIP LOCKED`, worker/scheduler split, presigned media pipeline,
+  ffmpeg preview + watermark, entitlement check), the tests that pin the hard behaviours, what is
+  next (mobile app, payments gateway for Israel), and the concept screens.
+
+### X-Caps concept app screens
+
+Scene: **a surfer at a Tel Aviv beach books a photographer.** The backend was designed around
+drone operators at scenic spots; the site presents the broader marketplace (photographers and
+amateur athletes), which the same backend model serves.
+
+Five customer screens, each tied to a real backend capability:
+
+| # | Screen | Backend capability shown |
+|---|---|---|
+| 1 | **Nearby** — map of beaches with available photographers ("Gordon Beach · 3 available") | PostGIS discovery |
+| 2 | **Book** — photographer profile (name, rating, sample shots), session type "Surf · 15 min", price in ₪, time-slot chips | session types, 15-min slot grid, price snapshot |
+| 3 | **Ready?** — "Your session starts in 5 min · Noa is on the beach" + *I'm ready* | readiness push + acknowledgement |
+| 4 | **Preview** — short watermarked clip + watermarked photo thumbnails + *Unlock full set ₪89* | ffmpeg preview/watermark pipeline |
+| 5 | **Unlocked** — full video + photos, *Download* / *Share* | entitlement check, presigned download |
+
+- Built as HTML/CSS phone-frame mockups in this repo and exported to PNG (headless browser
+  screenshots), in **English and Hebrew (RTL)**, so each language version of the site shows
+  screens in its own language.
+- App look: its own X-Caps identity (ocean/sand palette, distinct from the portfolio's accent),
+  modern mobile UI conventions; the same font family as the site (Hebrew + Latin).
+- Names, prices and ratings are fictional demo data.
+- Imagery: Ohad's own sports photos if he has them; otherwise free-licence (Unsplash) surf photos,
+  downloaded only after Ohad OKs the specific files.
+- Ohad reviews screen 1 + 4 first (look and feel) before the rest are produced.
 
 ## 7. Bilingual / RTL behaviour
 
@@ -195,6 +234,10 @@ Case study pages:
 - Exact copy wording (Ohad reviews all copy, Hebrew especially).
 
 ## 12. Still open (does not block building)
+
+- Is `ohadgreen/ACS-Backend` public, and should the site link to it? (If not, X-Caps has no
+  source link.)
+- Surf imagery source for the X-Caps screens (Ohad's photos vs. Unsplash).
 
 - Domain name to buy (e.g. `ohadgreen.dev`); Ohad registers it. Until then the site runs on
   `*.pages.dev`.
