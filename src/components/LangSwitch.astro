@@ -1,0 +1,31 @@
+---
+import { switchLangPath, type Locale } from '../i18n/locale';
+import { t } from '../i18n/ui';
+
+interface Props { locale: Locale /* the target locale */ }
+const { locale } = Astro.props;
+const current = locale === 'en' ? 'he' : 'en';
+---
+
+<a
+  class="lang-switch"
+  href={switchLangPath(Astro.url.pathname, locale)}
+  hreflang={locale}
+  lang={locale}
+  data-lang-switch
+  data-lang={locale}
+  aria-label={t(current, 'lang.switchLabel')}>{t(current, 'lang.switch')}</a
+>
+
+<script>
+  import { STORAGE_KEY } from '../i18n/locale';
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]')) {
+    a.addEventListener('click', () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, a.dataset.lang ?? 'en');
+      } catch {
+        // storage blocked: the link still works
+      }
+    });
+  }
+</script>

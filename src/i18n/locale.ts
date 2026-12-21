@@ -44,3 +44,14 @@ export function pickLocale(stored: string | null, navigatorLanguages: readonly s
   }
   return 'en';
 }
+
+/** 'YYYY-MM' → 'Sep 2024' (en) or the Hebrew short month form (he). */
+export function formatMonth(ym: string, locale: Locale): string {
+  const [y, m] = ym.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, 1));
+  return new Intl.DateTimeFormat(locale === 'he' ? 'he-IL' : 'en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}

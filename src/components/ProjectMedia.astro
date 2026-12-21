@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import type { Media } from '../lib/projects';
+
+interface Props { media: Media; caption?: string; eager?: boolean }
+const { media, caption } = Astro.props;
+---
+
+<figure class="media">
+  {
+    media.kind === 'video' ? (
+      <video data-loop src={media.src} poster={media.poster} muted loop playsinline preload="metadata" aria-label={media.alt} />
+    ) : (
+      media.images.map((img, i) => (
+        <Image src={img} alt={media.alt[i] ?? ''} widths={[400, 720, 1080]} sizes="(min-width: 860px) 520px, 92vw" />
+      ))
+    )
+  }
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

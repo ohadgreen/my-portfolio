@@ -1,0 +1,22 @@
+---
+import { otherLocale, type Locale } from '../i18n/locale';
+import { t } from '../i18n/ui';
+import { profile } from '../data/profile';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props { locale: Locale; home?: boolean }
+const { locale, home = true } = Astro.props;
+const base = home ? '' : `/${locale}/`;
+---
+
+<a class="skip" href="#main">{t(locale, 'nav.skip')}</a>
+<header class="site-header wrap">
+  <a class="brand" href={`/${locale}/`}>{profile.name[locale]}</a>
+  <nav aria-label={t(locale, 'nav.label')}>
+    <a href={`${base}#projects`}>{t(locale, 'nav.projects')}</a>
+    <a href={`${base}#services`}>{t(locale, 'nav.services')}</a>
+    <a href={`${base}#experience`}>{t(locale, 'nav.experience')}</a>
+    <a href={`${base}#contact`}>{t(locale, 'nav.contact')}</a>
+  </nav>
+  <LangSwitch locale={otherLocale(locale)} />
+</header>

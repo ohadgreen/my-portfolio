@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/profile.webp';
+import { profile } from '../data/profile';
+import type { Locale } from '../i18n/locale';
+import { t } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
+<section class="hero wrap">
+  <div class="hero-text">
+    <h1>{profile.name[locale]}</h1>
+    <p class="hero-headline">{profile.headline[locale]}</p>
+    <p class="hero-intro">{profile.intro[locale]}</p>
+    <p class="availability"><span class="dot" aria-hidden="true"></span>{t(locale, `availability.${profile.availability}`)}</p>
+    <div class="actions">
+      <a class="button primary" href="#contact">{t(locale, 'hero.cta.contact')}</a>
+      <a class="button" href="/cv/Ohad-Green-CV.pdf" download>{t(locale, 'hero.cta.cv')}</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <Image src={photo} alt={t(locale, 'hero.photoAlt')} widths={[320, 480, 720]} sizes="(min-width: 860px) 380px, 70vw" loading="eager" />
+  </div>
+</section>
+<div class="bunting" aria-hidden="true"></div>

@@ -1,0 +1,26 @@
+---
+import { education, experience } from '../data/experience';
+import { formatMonth, type Locale } from '../i18n/locale';
+import { t } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
+<section id="experience" class="section wrap">
+  <h2>{t(locale, 'experience.title')}</h2>
+  <ol class="timeline">
+    {experience.map((r) => (
+      <li>
+        <bdi class="role-dates">{formatMonth(r.start, locale)} – {r.end ? formatMonth(r.end, locale) : ''}</bdi>
+        <div>
+          <h3>{r.role[locale]}, <bdi>{r.company}</bdi></h3>
+          {r.companyNote && <p class="company-note">{r.companyNote[locale]}</p>}
+          <p>{r.summary[locale]}</p>
+          {r.tech.length > 0 && <ul class="tags">{r.tech.map((x) => <li dir="ltr">{x}</li>)}</ul>}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <p class="education"><strong>{t(locale, 'experience.education')}:</strong> {education[locale]}</p>
+</section>

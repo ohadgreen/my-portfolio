@@ -1,0 +1,21 @@
+---
+import { services } from '../data/services';
+import type { Locale } from '../i18n/locale';
+import { t } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
+<section id="services" class="section wrap">
+  <h2>{t(locale, 'services.title')}</h2>
+  <p class="lede">{t(locale, 'services.lede')}</p>
+  <div class="services">
+    {services.map((s) => (
+      <div class="service">
+        <h3>{s.title[locale]}</h3>
+        <p>{s.evidence[locale]}</p>
+      </div>
+    ))}
+  </div>
+</section>
