@@ -109,10 +109,10 @@ a:hover { color: var(--sky); }
   .hero-photo { order: -1; max-inline-size: 300px; }
 }
 
-/* The one decorative flourish: a string of balloon colours under the hero. */
+/* A single blue rule under the hero. */
 .bunting {
   block-size: 10px; max-inline-size: var(--max); margin-inline: auto;
-  background: linear-gradient(90deg, var(--red) 0 20%, var(--sun) 20% 40%, var(--green) 40% 60%, var(--sky) 60% 80%, var(--violet) 80% 100%);
+  background: var(--sky);
   border-radius: 999px;
 }
 @media (max-width: 1140px) { .bunting { margin-inline: var(--gutter); } }
