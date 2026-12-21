@@ -28,3 +28,6 @@ pnpm-debug.log*
 test-results/
 playwright-report/
 review/
+
+# editor local history
+.history/
