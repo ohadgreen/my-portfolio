@@ -1,0 +1,37 @@
+---
+import '@fontsource-variable/rubik';
+import '../styles/global.css';
+import { dirOf, type Locale } from '../i18n/locale';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path without the locale prefix, e.g. '/' or '/projects/x-caps/'. */
+  path: string;
+  noindex?: boolean;
+}
+
+const { locale, title, description, path, noindex = false } = Astro.props;
+const abs = (l: Locale) => new URL(`/${l}${path}`, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={locale} dir={dirOf(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={abs(locale)} />
+    <link rel="alternate" hreflang="en" href={abs('en')} />
+    <link rel="alternate" hreflang="he" href={abs('he')} />
+    <link rel="alternate" hreflang="x-default" href={abs('en')} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

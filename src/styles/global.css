@@ -1,0 +1,50 @@
+/* Design tokens. Layout uses logical properties only, so RTL mirrors for free. */
+:root {
+  --font: 'Rubik Variable', system-ui, sans-serif;
+  --accent: #e8590c;
+  --ink: #1d1d1f;
+  --ink-soft: #55565b;
+  --line: #e6e4df;
+  --paper: #fbfaf7;
+  --card: #ffffff;
+  --radius: 14px;
+  --max: 1080px;
+  --space: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+img,
+video,
+svg {
+  max-inline-size: 100%;
+  block-size: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}

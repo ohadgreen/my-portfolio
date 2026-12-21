@@ -1,0 +1,28 @@
+---
+// Root: send the visitor to their language. Only this page consults the stored choice,
+// so a shared deep link (/en/…, /he/…) always opens in the language it names.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Ohad Green</title>
+    <link rel="canonical" href={new URL('/en/', Astro.site).href} />
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
+    <script>
+      import { pickLocale, STORAGE_KEY } from '../i18n/locale';
+      let stored: string | null = null;
+      try {
+        stored = localStorage.getItem(STORAGE_KEY);
+      } catch {
+        // storage blocked: fall through to the browser language
+      }
+      location.replace(`/${pickLocale(stored, navigator.languages)}/`);
+    </script>
+  </head>
+  <body>
+    <a href="/en/">English</a> · <a href="/he/">עברית</a>
+  </body>
+</html>
