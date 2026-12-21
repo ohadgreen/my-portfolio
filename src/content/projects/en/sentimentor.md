@@ -1,7 +1,7 @@
 ---
 project: sentimentor
 order: 1
-title: YT Sentimentor
+title: YouTube Sentimentor
 tagline: Find out how YouTube viewers really feel about a product, a brand or a topic, across hundreds of comments and as a day-by-day trend.
 points:
   - Pick a video or a search topic, and an LLM scores the sentiment toward the exact subject you name, like “the iPhone camera”.
@@ -16,6 +16,6 @@ links:
   source: https://github.com/ohadgreen/sentimentor-3m
 media:
   kind: images
-  images: ['../../../assets/sentimentor/placeholder.png']
-  alt: ['The Sentimentor sign-in screen']
+  images: ['../../../assets/sentimentor/dashboard.png']
+  alt: ['The Sentimentor dashboard: recent videos with their top words and sentiment bars, and trend analyses with daily sentiment charts']
 ---

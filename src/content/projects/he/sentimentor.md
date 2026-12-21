@@ -1,7 +1,7 @@
 ---
 project: sentimentor
 order: 1
-title: YT Sentimentor
+title: YouTube Sentimentor
 tagline: גלו מה צופי YouTube באמת חושבים על מוצר, מותג או נושא, על פני מאות תגובות וגם כמגמה יום אחר יום.
 points:
   - בוחרים סרטון או נושא חיפוש, ומודל שפה מדרג את הסנטימנט כלפי הנושא המדויק שביקשתם, למשל „המצלמה של ה-iPhone”.
@@ -16,6 +16,6 @@ links:
   source: https://github.com/ohadgreen/sentimentor-3m
 media:
   kind: images
-  images: ['../../../assets/sentimentor/placeholder.png']
-  alt: ['מסך הכניסה של Sentimentor']
+  images: ['../../../assets/sentimentor/dashboard.png']
+  alt: ['לוח הבקרה של Sentimentor: סרטונים אחרונים עם המילים הבולטות ופסי סנטימנט, וניתוחי מגמה עם גרפים יומיים']
 ---

@@ -10,7 +10,8 @@ points:
   - התחברות ב-SMS, התראות push ותמיכה בעברית ובאנגלית מובנות במערכת. אפליקציית המובייל בשלבי עיצוב.
 tags: [NestJS, TypeScript, PostgreSQL, PostGIS, Redis, BullMQ, ffmpeg, S3]
 status: in-progress
-links: {}
+links:
+  source: https://github.com/ohadgreen/ACS-Backend
 media:
   kind: images
   images: ['../../../assets/x-caps/placeholder.svg']
