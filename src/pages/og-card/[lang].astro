@@ -1,0 +1,43 @@
+---
+// 1200×630 link-preview card. `npm run capture` screenshots it to public/og/<lang>.png.
+import '@fontsource-variable/rubik';
+import { Image } from 'astro:assets';
+import photo from '../../assets/profile.webp';
+import { profile } from '../../data/profile';
+import { LOCALES, dirOf, type Locale } from '../../i18n/locale';
+import { t } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+const locale = Astro.params.lang as Locale;
+---
+
+<!doctype html>
+<html lang={locale} dir={dirOf(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{profile.name[locale]}</title>
+    <style>
+      html, body { margin: 0; }
+      body { inline-size: 1200px; block-size: 630px; overflow: hidden; background: #f6f8fa; font-family: 'Rubik Variable', sans-serif; color: #15181d; }
+      .card { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center; block-size: 100%; padding: 0 72px; box-sizing: border-box; border-block-end: 16px solid #1f7fc4; }
+      h1 { font-size: 76px; line-height: 1; margin: 0 0 22px; }
+      p { margin: 0; }
+      .headline { font-size: 36px; line-height: 1.25; font-weight: 500; }
+      .avail { margin-block-start: 30px; font-size: 26px; color: #155f94; }
+      img { inline-size: 380px; block-size: 460px; object-fit: cover; border-radius: 28px; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div>
+        <h1>{profile.name[locale]}</h1>
+        <p class="headline">{profile.headline[locale]}</p>
+        <p class="avail">{t(locale, `availability.${profile.availability}`)}</p>
+      </div>
+      <Image src={photo} alt="" widths={[760]} sizes="380px" loading="eager" />
+    </div>
+  </body>
+</html>

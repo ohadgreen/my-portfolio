@@ -1,0 +1,97 @@
+---
+// Print-only English CV. `npm run capture` turns it into public/cv/Ohad-Green-CV.pdf.
+// No phone number, on purpose: contact is email and LinkedIn.
+import '@fontsource-variable/rubik';
+import { getCollection } from 'astro:content';
+import { education, experience } from '../data/experience';
+import { profile } from '../data/profile';
+import { formatMonth } from '../i18n/locale';
+import type { Project } from '../lib/projects';
+
+const summary =
+  'Customer-focused senior engineer with 20 years of experience building software for real business needs. I have worked hand in hand with customer-facing stakeholders throughout my career, turning client requirements into technical designs and making sure what we delivered solved the problem the customer actually had. I explain complex systems clearly to technical and non-technical audiences, and I learn new technology fast, often through hands-on personal projects.';
+const projects = ((await getCollection('projects')) as Project[])
+  .filter((p) => p.id.startsWith('en/'))
+  .sort((a, b) => a.data.order - b.data.order);
+const site = Astro.site!.origin;
+const dates = (start: string, end: string | null) => `${formatMonth(start, 'en')} – ${end ? formatMonth(end, 'en') : 'Present'}`;
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Ohad Green, CV</title>
+    <style>
+      @page { size: A4; margin: 11mm 14mm; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 9.6pt/1.38 'Rubik Variable', sans-serif; color: #15181d; }
+      h1 { font-size: 22pt; margin: 0; line-height: 1.1; }
+      h2 { font-size: 10.5pt; color: #155f94; margin: 10pt 0 4pt; padding-block-end: 2pt; border-block-end: 1.5pt solid #1f7fc4; }
+      p { margin: 0; }
+      a { color: inherit; text-decoration: none; }
+      .headline { font-size: 11.5pt; margin-block: 3pt 5pt; }
+      .contact { color: #4a5360; display: flex; flex-wrap: wrap; gap: 0 14pt; }
+      .role { break-inside: avoid; margin-block-end: 6pt; }
+      .role-head { display: flex; justify-content: space-between; gap: 10pt; }
+      .role-head b { font-weight: 600; }
+      .dates, .note, .tech { color: #4a5360; }
+      .dates { white-space: nowrap; }
+      .tech { font-size: 9pt; margin-block-start: 2pt; }
+      ul { margin: 0; padding-inline-start: 13pt; }
+      li { margin-block-end: 2pt; break-inside: avoid; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>{profile.name.en}</h1>
+      <p class="headline">{profile.headline.en}</p>
+      <p class="contact">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.linkedin}>{host(profile.linkedin)}</a>
+        <a href={profile.github}>{host(profile.github)}</a>
+        <a href={`${site}/en/`}>{host(site)}</a>
+      </p>
+    </header>
+
+    <h2>Summary</h2>
+    <p>{summary}</p>
+
+    <h2>Experience</h2>
+    {
+      experience.map((r) => (
+        <section class="role">
+          <div class="role-head">
+            <p>
+              <b>{r.role.en}</b>, {r.company}
+              {r.companyNote && <span class="note"> ({r.companyNote.en})</span>}
+            </p>
+            <p class="dates">{dates(r.start, r.end)}</p>
+          </div>
+          <p>{r.summary.en}</p>
+          {r.tech.length > 0 && <p class="tech">{r.tech.join(', ')}</p>}
+        </section>
+      ))
+    }
+
+    <h2>Recent projects</h2>
+    <ul>
+      {
+        projects.map((p) => (
+          <li>
+            <b>{p.data.title}</b>
+            {p.data.status === 'in-progress' && ' (in progress)'}: {p.data.tagline}{' '}
+            <span class="tech">{p.data.tags.join(', ')}.</span>{' '}
+            <a href={`${site}/en/projects/${p.data.project}/`}>Case study: {host(site)}/en/projects/{p.data.project}/</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Education and languages</h2>
+    <p>{education.en}</p>
+    <p>Hebrew (native) and English (excellent, spoken and written)</p>
+  </body>
+</html>
