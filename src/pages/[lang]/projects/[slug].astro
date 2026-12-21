@@ -7,7 +7,7 @@ import ProjectMedia from '../../../components/ProjectMedia.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import type { Locale } from '../../../i18n/locale';
 import { t } from '../../../i18n/ui';
-import { diagrams, galleries } from '../../../lib/case-media';
+import { diagrams, galleries, shotSrc } from '../../../lib/case-media';
 import { projectHue, type Project } from '../../../lib/projects';
 
 export async function getStaticPaths() {
@@ -60,10 +60,10 @@ const caption = d.media.kind === 'images' && d.media.concept ? t(locale, 'xcaps.
     }
     {
       gallery.length > 0 && (
-        <section class="gallery" aria-label={t(locale, 'case.screens')}>
+        <section class:list={["gallery", { phones: caption }]} aria-label={t(locale, 'case.screens')}>
           {gallery.map((shot) => (
             <figure>
-              <Image src={shot.src} alt={shot.alt[locale]} widths={[400, 800]} sizes="(min-width: 860px) 480px, 92vw" />
+              <Image src={shotSrc(shot, locale)} alt={shot.alt[locale]} widths={[400, 800]} sizes="(min-width: 860px) 480px, 92vw" />
               <figcaption>{shot.alt[locale]}</figcaption>
             </figure>
           ))}

@@ -6,13 +6,13 @@ interface Props { media: Media; caption?: string; eager?: boolean }
 const { media, caption } = Astro.props;
 ---
 
-<figure class="media">
+<figure class:list={["media", { phones: media.kind === "images" && media.images.length > 1 }]}>
   {
     media.kind === 'video' ? (
       <video data-loop src={media.src} poster={media.poster} muted loop playsinline preload="metadata" aria-label={media.alt} />
     ) : (
       media.images.map((img, i) => (
-        <Image src={img} alt={media.alt[i] ?? ''} widths={[400, 720, 1080]} sizes="(min-width: 860px) 520px, 92vw" />
+        <Image src={img} alt={media.alt[i] ?? ''} widths={media.kind === "images" && media.images.length > 1 ? [300, 600] : [400, 720, 1080]} sizes={media.kind === "images" && media.images.length > 1 ? "(min-width: 860px) 260px, 46vw" : "(min-width: 860px) 520px, 92vw"} />
       ))
     )
   }

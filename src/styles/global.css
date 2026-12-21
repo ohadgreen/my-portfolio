@@ -203,6 +203,12 @@ a:hover { color: var(--sky); }
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin-block-start: 2.5rem; align-items: start; }
 .gallery figure { margin: 0; }
 .gallery img { border-radius: 12px; border: 1px solid var(--line); background: var(--card); inline-size: 100%; }
+/* Phone screens: side by side, without the screenshot frame. */
+.media.phones { grid-template-columns: repeat(2, 1fr); align-items: start; }
+.media.phones figcaption { grid-column: 1 / -1; }
+.case > .media.phones { max-inline-size: 560px; }
+.gallery.phones { grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.media.phones img, .gallery.phones img { border: 0; max-block-size: none; border-radius: 22px; box-shadow: 0 10px 30px rgb(16 34 43 / 0.14); }
 .gallery figcaption { color: var(--ink-soft); font-size: 0.9rem; margin-block-start: 0.5rem; }
 
 .not-found { display: grid; gap: 3rem; padding-block: 5rem; }

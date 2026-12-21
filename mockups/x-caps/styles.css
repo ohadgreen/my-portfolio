@@ -16,6 +16,10 @@ p { margin: 0; }
 .label { font-weight: 600; font-size: 14px; }
 .top { display: grid; gap: 2px; }
 svg { display: block; inline-size: 100%; block-size: 100%; }
+.ph { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.pos-a { object-position: 56% 62%; } .pos-b { object-position: 50% 42%; }
+/* Tighter crops without overflowing their tile. */
+.pos-a.zoom { object-view-box: inset(42% 12% 22% 28%); } .ph.zoom:not(.pos-a) { object-view-box: inset(8% 12% 22% 34%); }
 .cta { border: 0; border-radius: 16px; background: var(--coral); color: #fff; font: 600 17px 'Rubik Variable', sans-serif; padding: 16px; display: flex; justify-content: center; gap: 10px; inline-size: 100%; }
 .cta .sub { opacity: .9; font-weight: 500; }
 .ghost { border: 1.5px solid var(--line); border-radius: 16px; background: #fff; color: var(--ink); font: 500 16px 'Rubik Variable', sans-serif; padding: 14px; inline-size: 100%; }
@@ -41,7 +45,7 @@ svg { display: block; inline-size: 100%; block-size: 100%; }
 .who { display: flex; align-items: center; gap: 12px; } .who div { flex: 1; }
 .avatar { inline-size: 48px; block-size: 48px; border-radius: 50%; background: var(--deep); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 20px; }
 .rating { font-weight: 700; color: #b7791f; }
-.samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .samples svg { block-size: 74px; border-radius: 12px; overflow: hidden; }
+.samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .samples img { block-size: 74px; border-radius: 12px; overflow: hidden; }
 .session { display: flex; align-items: center; justify-content: space-between; background: var(--foam); border-radius: 14px; padding: 12px 14px; }
 .session div { display: grid; } .session small { color: var(--soft); } .price { font-weight: 700; font-size: 20px; color: var(--deep); }
 .chips { display: flex; gap: 8px; } .chips bdi { flex: 1; text-align: center; border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 0; font-weight: 500; background: #fff; }
@@ -57,14 +61,15 @@ svg { display: block; inline-size: 100%; block-size: 100%; }
 
 /* 4 preview, 5 unlocked */
 .clip { position: relative; block-size: 230px; border-radius: 20px; overflow: hidden; }
-.clip svg { position: absolute; inset: 0; } .wm { position: absolute; inset: 0; }
+.clip svg, .clip img { position: absolute; inset: 0; } .wm { position: absolute; inset: 0; }
 .play { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; translate: -50% -50%; inline-size: 62px; block-size: 62px; border-radius: 50%; background: #ffffffd9; }
 /* Media controls point the same way in both languages, so use physical sides here. */
 .play::after { content: ''; position: absolute; top: 19px; left: 24px; border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 19px solid var(--deep); }
 .dur { position: absolute; inset-block-end: 10px; inset-inline-end: 12px; background: #10222bb3; color: #fff; font-size: 12px; border-radius: 8px; padding: 2px 7px; }
 .tag { position: absolute; inset-block-start: 10px; inset-inline-start: 12px; background: #10222bb3; color: #fff; font-size: 12px; border-radius: 8px; padding: 3px 8px; }
 .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.thumbs div { position: relative; block-size: 78px; border-radius: 12px; overflow: hidden; } .thumbs svg { position: absolute; inset: 0; }
+.thumbs div { position: relative; block-size: 78px; border-radius: 12px; overflow: hidden; } .thumbs svg, .thumbs img { position: absolute; inset: 0; }
+.more img { filter: none; }
 .more span { position: absolute; inset: 0; background: #10222b99; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 18px; }
 .count { font-weight: 600; text-align: center; }
 .preview .cta { margin-block-start: auto; }
@@ -72,5 +77,5 @@ svg { display: block; inline-size: 100%; block-size: 100%; }
 .unlocked .top { justify-items: start; }
 .check { inline-size: 38px; block-size: 38px; border-radius: 50%; background: #23a35a; color: #fff; display: grid; place-items: center; font-weight: 700; margin-block-end: 6px; }
 .clip.clean { block-size: 200px; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .grid svg { block-size: 84px; border-radius: 10px; overflow: hidden; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .grid img { block-size: 84px; border-radius: 10px; overflow: hidden; }
 .pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-block: auto 8px; }

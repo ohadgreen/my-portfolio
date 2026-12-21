@@ -14,8 +14,10 @@ links:
   source: https://github.com/ohadgreen/ACS-Backend
 media:
   kind: images
-  images: ['../../../assets/x-caps/placeholder.svg']
-  alt: ['']
+  images: ['../../../assets/x-caps/en/01-nearby.png', '../../../assets/x-caps/en/04-preview.png']
+  alt:
+    - "Design concept: a map of the Tel Aviv coast with photographers available at Gordon and Hilton beaches"
+    - "Design concept: a watermarked preview clip and photos, with a button to unlock the full set for ₪89"
   concept: true
 ---
 

@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import type { Localized } from '../i18n/locale';
+import type { Locale, Localized } from '../i18n/locale';
 import sentimentorDiagram from '../assets/diagrams/sentimentor.svg';
 import xcapsDiagram from '../assets/diagrams/x-caps.svg';
 import sentimentorDashboard from '../assets/sentimentor/dashboard.png';
@@ -7,9 +7,20 @@ import smkAlbum from '../assets/spot-my-kid/whatsapp-album-label.png';
 import smkReview from '../assets/spot-my-kid/panel-review-matches.png';
 import smkGrid from '../assets/spot-my-kid/panel-match-grid.webp';
 import smkAdd from '../assets/spot-my-kid/panel-add-watch.png';
+import xcen1 from '../assets/x-caps/en/01-nearby.png';
+import xcen2 from '../assets/x-caps/en/02-book.png';
+import xcen3 from '../assets/x-caps/en/03-ready.png';
+import xcen4 from '../assets/x-caps/en/04-preview.png';
+import xcen5 from '../assets/x-caps/en/05-unlocked.png';
+import xche1 from '../assets/x-caps/he/01-nearby.png';
+import xche2 from '../assets/x-caps/he/02-book.png';
+import xche3 from '../assets/x-caps/he/03-ready.png';
+import xche4 from '../assets/x-caps/he/04-preview.png';
+import xche5 from '../assets/x-caps/he/05-unlocked.png';
 
 export interface Shot {
-  src: ImageMetadata;
+  /** One image, or one per language (screens with translated text). */
+  src: ImageMetadata | Localized<ImageMetadata>;
   alt: Localized;
 }
 
@@ -30,6 +41,9 @@ export const diagrams: Record<string, Shot> = {
     },
   },
 };
+
+export const shotSrc = (shot: Shot, locale: Locale): ImageMetadata =>
+  'src' in shot.src ? (shot.src as ImageMetadata) : (shot.src as Localized<ImageMetadata>)[locale];
 
 /** Extra screenshots shown in a case study, in order. */
 export const galleries: Record<string, Shot[]> = {
@@ -69,6 +83,43 @@ export const galleries: Record<string, Shot[]> = {
       alt: {
         en: 'Setting up a watch: which group to watch, where to send matches, the child’s name, reference photos and a match threshold',
         he: 'הגדרת מעקב: איזו קבוצה לעקוב, לאן לשלוח התאמות, שם הילד, תמונות ייחוס וסף התאמה',
+      },
+    },
+  ],
+  'x-caps': [
+    {
+      src: { en: xcen1, he: xche1 },
+      alt: {
+        en: 'Design concept: a map of the Tel Aviv coast with photographers available at Gordon and Hilton beaches',
+        he: 'קונספט עיצובי: מפה של חוף תל אביב עם צלמים זמינים בחופי גורדון והילטון',
+      },
+    },
+    {
+      src: { en: xcen2, he: xche2 },
+      alt: {
+        en: 'Design concept: booking Noa, a surf photographer, for a 15-minute session at 10:30 for ₪120',
+        he: 'קונספט עיצובי: הזמנת נועה, צלמת גלישה, לסשן של 15 דקות ב-10:30 במחיר ₪120',
+      },
+    },
+    {
+      src: { en: xcen3, he: xche3 },
+      alt: {
+        en: 'Design concept: the session starts in 5 minutes, Noa is on the beach, with an “I’m ready” button',
+        he: 'קונספט עיצובי: הסשן מתחיל בעוד 5 דקות, נועה כבר בחוף, עם כפתור „אני מוכן/ה”',
+      },
+    },
+    {
+      src: { en: xcen4, he: xche4 },
+      alt: {
+        en: 'Design concept: a watermarked preview clip and photos, with a button to unlock the full set for ₪89',
+        he: 'קונספט עיצובי: קליפ ותמונות תצוגה מקדימה עם סימן מים, וכפתור לפתיחת כל הצילומים ב-₪89',
+      },
+    },
+    {
+      src: { en: xcen5, he: xche5 },
+      alt: {
+        en: 'Design concept: the unlocked session video and 24 photos, ready to download or share',
+        he: 'קונספט עיצובי: סרטון הסשן ו-24 תמונות פתוחים, מוכנים להורדה או לשיתוף',
       },
     },
   ],

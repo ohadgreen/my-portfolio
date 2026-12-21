@@ -14,8 +14,10 @@ links:
   source: https://github.com/ohadgreen/ACS-Backend
 media:
   kind: images
-  images: ['../../../assets/x-caps/placeholder.svg']
-  alt: ['']
+  images: ['../../../assets/x-caps/he/01-nearby.png', '../../../assets/x-caps/he/04-preview.png']
+  alt:
+    - "קונספט עיצובי: מפה של חוף תל אביב עם צלמים זמינים בחופי גורדון והילטון"
+    - "קונספט עיצובי: קליפ ותמונות תצוגה מקדימה עם סימן מים, וכפתור לפתיחת כל הצילומים ב-₪89"
   concept: true
 ---
 
