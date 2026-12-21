@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>X-Caps concept screens</title>
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/rubik/index.css" />
+<link rel="stylesheet" href="styles.css" />
+<script src="strings.js"></script>
+</head>
+<body>
+<!-- Illustrated surf scenes stand in for photos until real imagery is approved. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6f5"/><stop offset="1" stop-color="#f6e7c8"/></linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b98c0"/><stop offset="1" stop-color="#0b4f6c"/></linearGradient>
+    <symbol id="surf-a" viewBox="0 0 300 200"><rect width="300" height="200" fill="url(#sky)"/><path d="M0 120 C 60 70 120 60 170 95 C 200 115 230 100 300 80 V200 H0Z" fill="url(#sea)"/><path d="M120 92 c 20 -22 52 -26 70 -6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/><g fill="#15181d"><ellipse cx="160" cy="104" rx="30" ry="5" transform="rotate(-12 160 104)"/><circle cx="158" cy="70" r="6"/><path d="M155 77 l-10 14 l6 3 l8 -10 l6 12 l6 -3 l-8 -16z"/><path d="M150 80 l-16 -6 l-2 4 l16 7z M162 80 l16 -8 l2 4 l-16 9z"/></g></symbol>
+    <symbol id="surf-b" viewBox="0 0 300 200"><rect width="300" height="200" fill="#9fd8ec"/><path d="M0 70 C 90 40 150 160 300 60 V200 H0Z" fill="url(#sea)"/><path d="M40 82 C 110 60 150 150 260 80" stroke="#e8f6fa" stroke-width="7" fill="none" opacity=".7"/><g fill="#15181d"><ellipse cx="190" cy="118" rx="28" ry="5" transform="rotate(18 190 118)"/><circle cx="186" cy="86" r="6"/><path d="M183 93 l-6 16 l6 2 l5 -11 l9 9 l4 -5 l-12 -12z"/><path d="M178 96 l-14 2 l0 5 l15 -2z M190 95 l12 -10 l3 3 l-12 11z"/></g></symbol>
+    <symbol id="surf-c" viewBox="0 0 300 200"><rect width="300" height="200" fill="#f6e7c8"/><rect y="0" width="300" height="80" fill="#bfe6f5"/><path d="M0 80 H300 V125 C 220 112 140 140 0 118Z" fill="url(#sea)"/><path d="M0 118 C 140 140 220 112 300 125 V200 H0Z" fill="#efd9ae"/><g fill="#15181d"><rect x="132" y="104" width="8" height="58" rx="4" transform="rotate(-8 136 133)"/><circle cx="152" cy="112" r="7"/><path d="M146 120 h12 l4 28 h-6 l-4 -16 l-3 16 h-6z"/></g></symbol>
+    <symbol id="wm" viewBox="0 0 300 200"><g transform="rotate(-24 150 100)" fill="#fff" opacity=".55" font-family="Rubik Variable, sans-serif" font-weight="700" font-size="22" text-anchor="middle"><text x="150" y="70">X-CAPS PREVIEW</text><text x="150" y="118">X-CAPS PREVIEW</text><text x="150" y="166">X-CAPS PREVIEW</text></g></symbol>
+  </defs>
+</svg>
+
+<div class="phone">
+  <div class="status"><bdi data-t="time"></bdi><span class="sys" aria-hidden="true"><i></i><i></i><i></i></span></div>
+
+  <!-- 1. Nearby -->
+  <section data-screen="1" class="screen nearby">
+    <header class="top">
+      <div class="brand">X-Caps</div>
+      <h1 data-t="nearby.title"></h1>
+      <p class="muted" data-t="nearby.where"></p>
+    </header>
+    <div class="map" dir="ltr">
+      <svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="390" height="300" fill="#f3ead8"/>
+        <path d="M0 0 H150 C 140 60 170 110 160 160 C 150 210 175 250 165 300 H0Z" fill="#7cc7df"/>
+        <path d="M150 0 C 140 60 170 110 160 160 C 150 210 175 250 165 300" stroke="#f6e7c8" stroke-width="14" fill="none"/>
+        <g stroke="#e2d6bd" stroke-width="3"><path d="M200 0 V300"/><path d="M260 0 V300"/><path d="M175 70 H390"/><path d="M178 150 H390"/><path d="M175 230 H390"/><path d="M320 0 L 300 300"/></g>
+        <path d="M60 40 c 20 -8 40 -8 60 0 M40 120 c 20 -8 40 -8 60 0 M70 200 c 20 -8 40 -8 60 0" stroke="#e8f6fa" stroke-width="3" fill="none" opacity=".8"/>
+      </svg>
+      <span class="pin big" style="left:41%;top:52%"><bdi>3</bdi></span>
+      <span class="pin" style="left:39%;top:22%"><bdi>1</bdi></span>
+      <span class="pin dim" style="left:42%;top:80%"><bdi>0</bdi></span>
+      <span class="me" style="left:60%;top:58%"></span>
+    </div>
+    <ul class="list">
+      <li class="row active"><span class="dot"></span><div><b data-t="nearby.gordon"></b><small data-t="nearby.gordon.n"></small></div><em data-t="nearby.walk"></em></li>
+      <li class="row"><span class="dot"></span><div><b data-t="nearby.hilton"></b><small data-t="nearby.hilton.n"></small></div><em data-t="nearby.walk2"></em></li>
+      <li class="row"><span class="dot off"></span><div><b data-t="nearby.frishman"></b><small data-t="nearby.frishman.n"></small></div><em data-t="nearby.walk3"></em></li>
+    </ul>
+  </section>
+
+  <!-- 2. Book -->
+  <section data-screen="2" class="screen book">
+    <div class="hero-photo"><svg><use href="#surf-b"/></svg></div>
+    <div class="sheet">
+      <div class="who"><span class="avatar" aria-hidden="true">N</span><div><h1 data-t="book.name"></h1><p class="muted" data-t="book.role"></p></div><span class="rating">★ <bdi data-t="book.rating"></bdi></span></div>
+      <p class="muted small" data-t="book.sessions"></p>
+      <div class="samples"><svg><use href="#surf-a"/></svg><svg><use href="#surf-c"/></svg><svg><use href="#surf-b"/></svg></div>
+      <div class="session"><div><b data-t="book.session"></b><small data-t="book.length"></small></div><bdi class="price" data-t="book.price"></bdi></div>
+      <p class="label" data-t="book.today"></p>
+      <div class="chips"><bdi>10:15</bdi><bdi class="on">10:30</bdi><bdi>10:45</bdi><bdi>11:00</bdi></div>
+      <p class="muted small" data-t="book.includes"></p>
+      <button class="cta"><span data-t="book.cta"></span> <bdi class="sub" data-t="book.price"></bdi></button>
+    </div>
+  </section>
+
+  <!-- 3. Ready? -->
+  <section data-screen="3" class="screen ready">
+    <div class="push"><span class="app-ico">X</span><div><b>X-Caps</b><p data-t="ready.push"></p></div></div>
+    <div class="countdown">
+      <p data-t="ready.kicker"></p>
+      <div class="ring"><bdi data-t="ready.count"></bdi></div>
+      <h1 data-t="ready.title"></h1>
+      <p class="muted" data-t="ready.where"></p>
+    </div>
+    <button class="cta" data-t="ready.cta"></button>
+    <button class="ghost" data-t="ready.later"></button>
+  </section>
+
+  <!-- 4. Preview -->
+  <section data-screen="4" class="screen preview">
+    <header class="top">
+      <h1 data-t="preview.title"></h1>
+      <p class="muted"><bdi data-t="preview.date"></bdi></p>
+    </header>
+    <div class="clip"><svg><use href="#surf-a"/></svg><svg class="wm"><use href="#wm"/></svg><span class="play" aria-hidden="true"></span><bdi class="dur">0:06</bdi><span class="tag" data-t="preview.clip"></span></div>
+    <div class="thumbs">
+      <div><svg><use href="#surf-b"/></svg><svg class="wm"><use href="#wm"/></svg></div>
+      <div><svg><use href="#surf-c"/></svg><svg class="wm"><use href="#wm"/></svg></div>
+      <div><svg><use href="#surf-a"/></svg><svg class="wm"><use href="#wm"/></svg></div>
+      <div class="more"><svg><use href="#surf-b"/></svg><span><bdi>+21</bdi></span></div>
+    </div>
+    <p class="count" data-t="preview.count"></p>
+    <button class="cta"><span data-t="preview.cta"></span> <bdi class="sub" data-t="preview.price"></bdi></button>
+    <p class="muted small center" data-t="preview.note"></p>
+  </section>
+
+  <!-- 5. Unlocked -->
+  <section data-screen="5" class="screen unlocked">
+    <header class="top"><span class="check" aria-hidden="true">✓</span><h1 data-t="unlocked.title"></h1><p class="muted" data-t="unlocked.sub"></p></header>
+    <div class="clip clean"><svg><use href="#surf-a"/></svg><span class="play" aria-hidden="true"></span><span class="tag" data-t="unlocked.video"></span></div>
+    <p class="label" data-t="unlocked.photos"></p>
+    <div class="grid">
+      <svg><use href="#surf-b"/></svg><svg><use href="#surf-c"/></svg><svg><use href="#surf-a"/></svg>
+      <svg><use href="#surf-c"/></svg><svg><use href="#surf-a"/></svg><svg><use href="#surf-b"/></svg>
+    </div>
+    <div class="pair"><button class="cta" data-t="unlocked.download"></button><button class="ghost" data-t="unlocked.share"></button></div>
+  </section>
+
+  <nav class="tabs"><span class="on" data-t="tab.nearby"></span><span data-t="tab.bookings"></span><span data-t="tab.media"></span><span data-t="tab.profile"></span></nav>
+</div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const lang = q.get('lang') === 'he' ? 'he' : 'en';
+  const screen = q.get('screen') || '1';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = window.STRINGS[lang][el.dataset.t] ?? `??${el.dataset.t}`;
+  for (const s of document.querySelectorAll('[data-screen]')) s.hidden = s.dataset.screen !== screen;
+  const tabFor = { 1: 0, 2: 0, 3: 1, 4: 2, 5: 2 }[screen];
+  document.querySelectorAll('.tabs span').forEach((t, i) => t.classList.toggle('on', i === tabFor));
+  document.body.dataset.ready = 'true';
+</script>
+</body>
+</html>

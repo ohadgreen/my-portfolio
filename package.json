@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "test": "vitest run && playwright test",
     "diagrams": "node scripts/render-diagrams.mjs",
-    "video": "node scripts/compress-video.mjs"
+    "video": "node scripts/compress-video.mjs",
+    "mockups": "node scripts/export-mockups.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
