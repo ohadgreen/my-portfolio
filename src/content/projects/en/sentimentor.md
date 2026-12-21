@@ -15,7 +15,8 @@ links:
   signIn: true
   source: https://github.com/ohadgreen/sentimentor-3m
 media:
-  kind: images
-  images: ['../../../assets/sentimentor/dashboard.png']
-  alt: ['The Sentimentor dashboard: recent videos with their top words and sentiment bars, and trend analyses with daily sentiment charts']
+  kind: video
+  src: /media/sentimentor.mp4
+  poster: /media/sentimentor-poster.jpg
+  alt: 'A screen recording of Sentimentor analysing one video: its most frequent words, choosing a subject to score, and the positive and negative results filling in as the comments are analysed'
 ---

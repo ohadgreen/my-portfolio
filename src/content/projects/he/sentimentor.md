@@ -15,7 +15,8 @@ links:
   signIn: true
   source: https://github.com/ohadgreen/sentimentor-3m
 media:
-  kind: images
-  images: ['../../../assets/sentimentor/dashboard.png']
-  alt: ['לוח הבקרה של Sentimentor: סרטונים אחרונים עם המילים הבולטות ופסי סנטימנט, וניתוחי מגמה עם גרפים יומיים']
+  kind: video
+  src: /media/sentimentor.mp4
+  poster: /media/sentimentor-poster.jpg
+  alt: 'הקלטת מסך של Sentimentor מנתח סרטון אחד: המילים השכיחות בתגובות, בחירת נושא לדירוג, ותוצאות החיובי והשלילי שמתמלאות תוך כדי ניתוח התגובות'
 ---

@@ -18,3 +18,25 @@ const { media, caption } = Astro.props;
   }
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
+
+<script>
+  // Loop videos never autoplay from markup. With reduced motion they show their poster and
+  // controls; otherwise each plays while it is on screen and pauses when it leaves.
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    for (const v of videos) v.controls = true;
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => (v.controls = true));
+          else v.pause();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    for (const v of videos) io.observe(v);
+  }
+</script>
