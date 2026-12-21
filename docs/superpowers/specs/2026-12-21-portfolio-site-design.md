@@ -1,7 +1,7 @@
 # Ohad Green — Personal Portfolio Site: Design
 
 Date: 2026-12-21
-Status: draft v3 (adds X-Caps as third project), awaiting approval
+Status: approved by Ohad 2026-12-21 (v3, incl. X-Caps)
 
 ## 1. Intent and why
 
