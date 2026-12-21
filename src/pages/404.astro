@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/rubik';
+import '../styles/global.css';
+import { t } from '../i18n/ui';
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>404, Ohad Green</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="wrap not-found">
+      <section>
+        <h1>{t('en', 'notFound.title')}</h1>
+        <p>{t('en', 'notFound.body')} <a href="/en/">Home</a></p>
+      </section>
+      <section lang="he" dir="rtl">
+        <h1>{t('he', 'notFound.title')}</h1>
+        <p>{t('he', 'notFound.body')} <a href="/he/">לדף הבית</a></p>
+      </section>
+    </main>
+  </body>
+</html>

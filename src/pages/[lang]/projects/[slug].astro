@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Contact from '../../../components/Contact.astro';
+import Header from '../../../components/Header.astro';
+import ProjectMedia from '../../../components/ProjectMedia.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import type { Locale } from '../../../i18n/locale';
+import { t } from '../../../i18n/ui';
+import { diagrams, galleries } from '../../../lib/case-media';
+import { projectHue, type Project } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  const all: Project[] = await getCollection('projects');
+  return all.map((entry) => ({
+    params: { lang: entry.id.split('/')[0], slug: entry.data.project },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as { entry: Project };
+const locale = Astro.params.lang as Locale;
+const d = entry.data;
+const { Content } = await render(entry);
+const diagram = diagrams[d.project];
+const gallery = galleries[d.project] ?? [];
+const caption = d.media.kind === 'images' && d.media.concept ? t(locale, 'xcaps.concept') : undefined;
+---
+
+<BaseLayout locale={locale} title={`${d.title}: ${t(locale, "meta.title")}`} description={d.tagline} path={`/projects/${d.project}/`}>
+  <Header locale={locale} home={false} />
+  <main id="main" class="case wrap" style={`--hue: ${projectHue[d.project]}`}>
+    <p class="back"><a href={`/${locale}/#projects`}>{t(locale, 'case.back')}</a></p>
+    <header class="case-head">
+      <h1><bdi>{d.title}</bdi></h1>
+      {d.status === 'in-progress' && <p class="badge">{t(locale, 'xcaps.badge')}</p>}
+      <p class="tagline">{d.tagline}</p>
+      <p class="links">
+        {d.links.live && (
+          <span class="live">
+            <a href={d.links.live} target="_blank" rel="noopener">{t(locale, 'project.live')}</a>
+            {d.links.signIn && <small>{t(locale, 'project.signInNote')}</small>}
+          </span>
+        )}
+        {d.links.store && <a href={d.links.store} target="_blank" rel="noopener">{t(locale, 'project.store')}</a>}
+        {d.links.source && <a href={d.links.source} target="_blank" rel="noopener">{t(locale, 'project.source')}</a>}
+      </p>
+    </header>
+    <ProjectMedia media={d.media} caption={caption} />
+    <article class="prose">
+      <Content />
+    </article>
+    {
+      diagram && (
+        <figure class="diagram">
+          <figcaption>{t(locale, 'case.architecture')}</figcaption>
+          <Image src={diagram.src} alt={diagram.alt[locale]} />
+        </figure>
+      )
+    }
+    {
+      gallery.length > 0 && (
+        <section class="gallery" aria-label={t(locale, 'case.screens')}>
+          {gallery.map((shot) => (
+            <figure>
+              <Image src={shot.src} alt={shot.alt[locale]} widths={[400, 800]} sizes="(min-width: 860px) 480px, 92vw" />
+              <figcaption>{shot.alt[locale]}</figcaption>
+            </figure>
+          ))}
+        </section>
+      )
+    }
+    <p class="back"><a href={`/${locale}/#projects`}>{t(locale, 'case.back')}</a></p>
+  </main>
+  <Contact locale={locale} />
+</BaseLayout>
+

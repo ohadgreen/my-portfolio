@@ -183,3 +183,27 @@ a:hover { color: var(--sky); }
 .contact-links a:hover { border-color: #fff; }
 .contact :focus-visible { outline-color: #fff; }
 .site-footer { padding-block: 1.5rem 2.5rem; color: var(--ink-soft); font-size: 0.9rem; }
+
+/* Case study pages */
+.case { padding-block-end: 2rem; }
+.case .back { margin-block: 1rem 0; }
+.case-head { padding-block: 1.5rem 2rem; border-block-start: 4px solid var(--hue); margin-block-start: 1rem; }
+.case-head h1 { font-size: var(--step-4); letter-spacing: -0.02em; padding-block-start: 1.25rem; }
+.case-head .tagline { max-inline-size: 56ch; }
+.case > .media { max-inline-size: 900px; }
+.prose { max-inline-size: 70ch; margin-block-start: 2.5rem; }
+.prose h2 { font-size: var(--step-2); margin-block: 2.25rem 0.75rem; }
+.prose p, .prose ul, .prose ol { margin-block: 0 1rem; }
+.prose ul, .prose ol { padding-inline-start: 1.25rem; }
+.prose li { margin-block-end: 0.4rem; }
+.prose code { font-size: 0.92em; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 0.05rem 0.3rem; }
+.diagram { margin: 3rem 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; overflow-x: auto; }
+.diagram figcaption { font-weight: 600; margin-block-end: 0.75rem; }
+.diagram img { min-inline-size: 640px; inline-size: 100%; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; margin-block-start: 2.5rem; align-items: start; }
+.gallery figure { margin: 0; }
+.gallery img { border-radius: 12px; border: 1px solid var(--line); background: var(--card); inline-size: 100%; }
+.gallery figcaption { color: var(--ink-soft); font-size: 0.9rem; margin-block-start: 0.5rem; }
+
+.not-found { display: grid; gap: 3rem; padding-block: 5rem; }
+.not-found h1 { font-size: var(--step-3); margin-block-end: 0.75rem; }

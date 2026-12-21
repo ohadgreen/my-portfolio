@@ -1,0 +1,14 @@
+flowchart LR
+    UI["React + Vite app<br/>Google sign-in"] -->|REST + JWT| H
+    subgraph H["Orchestrator (Spring Boot)"]
+      API["REST API + rate limiting"]
+      SHS["Chunking and<br/>in-flight tracking"]
+      TAS["Background trend jobs"]
+    end
+    H -->|search, videos, comments| YT[("YouTube Data API")]
+    H <--> M[("MongoDB")]
+    H -->|analysis requests| Q[["ActiveMQ"]]
+    Q --> W["AI worker<br/>(Spring AI)"]
+    W -->|chat completion| OAI[("OpenAI")]
+    W -->|results| Q
+    Q --> H

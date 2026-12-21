@@ -40,6 +40,11 @@ const en = {
   'contact.linkedin': 'LinkedIn',
   'contact.github': 'GitHub',
   'footer.note': 'Built with Astro. Hosted on Cloudflare Pages.',
+  'case.back': 'Back to all projects',
+  'case.architecture': 'Architecture',
+  'case.screens': 'Screens',
+  'notFound.title': 'This page doesn’t exist',
+  'notFound.body': 'The link may be old or mistyped. Start from the home page:',
 };
 
 export type UiKey = keyof typeof en;
@@ -84,6 +89,11 @@ const he: Record<UiKey, string> = {
   'contact.linkedin': 'LinkedIn',
   'contact.github': 'GitHub',
   'footer.note': 'נבנה עם Astro. מתארח ב-Cloudflare Pages.',
+  'case.back': 'חזרה לכל הפרויקטים',
+  'case.architecture': 'ארכיטקטורה',
+  'case.screens': 'מסכים',
+  'notFound.title': 'הדף הזה לא קיים',
+  'notFound.body': 'ייתכן שהקישור ישן או שגוי. אפשר להתחיל מדף הבית:',
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, he };

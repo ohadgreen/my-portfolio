@@ -1,0 +1,53 @@
+// Renders every src/diagrams/*.mmd to src/assets/diagrams/*.svg with Mermaid in headless Chrome.
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { launchChrome } from './lib/browser.mjs';
+
+const srcDir = 'src/diagrams';
+
+/**
+ * Astro needs width/height on an imported SVG, and its size probe cannot read Mermaid's very long
+ * root tag. Set explicit dimensions and move the root's inline style (CSS variables the diagram's
+ * own <style> relies on) into a style rule.
+ */
+function withSize(svg, id) {
+  const vb = svg.match(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+) ([\d.]+)"/);
+  if (!vb) throw new Error('rendered SVG has no viewBox');
+  const [w, h] = [Math.ceil(Number(vb[1])), Math.ceil(Number(vb[2]))];
+  const rootStyle = svg.match(/^<svg[^>]*? style="([^"]*)"/)?.[1] ?? '';
+  return svg
+    .replace(/^(<svg[^>]*?) style="[^"]*"/, '$1')
+    .replace(/^(<svg[^>]*?) width="100%"/, '$1')
+    .replace(/^<svg /, `<svg width="${w}" height="${h}" `)
+    .replace(/^(<svg[^>]*>)/, `$1<style>#d-${id}{${rootStyle}}</style>`);
+}
+const outDir = 'src/assets/diagrams';
+const browser = await launchChrome();
+const page = await browser.newPage();
+await page.setContent('<!doctype html><html><body></body></html>');
+await page.addScriptTag({ path: 'node_modules/mermaid/dist/mermaid.min.js' });
+await page.evaluate(() =>
+  window.mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    fontFamily: 'Rubik Variable, Arial, sans-serif',
+    themeVariables: {
+      primaryColor: '#e9f2fa',
+      primaryBorderColor: '#1f7fc4',
+      primaryTextColor: '#15181d',
+      lineColor: '#545a66',
+      clusterBkg: '#f6f8fa',
+      clusterBorder: '#dfe3e8',
+      fontSize: '15px',
+    },
+    flowchart: { htmlLabels: false, curve: 'basis' },
+  }),
+);
+for (const file of readdirSync(srcDir).filter((f) => f.endsWith('.mmd'))) {
+  const code = readFileSync(join(srcDir, file), 'utf8');
+  const id = basename(file, '.mmd');
+  const svg = await page.evaluate(async ([i, c]) => (await window.mermaid.render(`d-${i}`, c)).svg, [id, code]);
+  writeFileSync(join(outDir, `${id}.svg`), withSize(svg, id));
+  console.log(`wrote ${outDir}/${id}.svg`);
+}
+await browser.close();

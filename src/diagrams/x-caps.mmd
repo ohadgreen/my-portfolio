@@ -1,0 +1,15 @@
+flowchart LR
+    APPS["Mobile apps<br/>customer + photographer"] -->|REST + JWT| API
+    APPS <-->|presigned upload / download| S3[("S3-compatible storage")]
+    subgraph S["NestJS backend"]
+      API["API process<br/>auth, discovery, bookings"]
+      WK["Worker process<br/>queues + scheduler tick"]
+    end
+    API --> PG[("Postgres + PostGIS")]
+    WK --> PG
+    API -->|jobs| R[["Redis + BullMQ"]]
+    R --> WK
+    WK -->|preview + watermark| FF["ffmpeg"]
+    WK --> S3
+    WK -->|notifications| PUSH["Push"]
+    API -->|one-time codes| SMS["SMS"]
