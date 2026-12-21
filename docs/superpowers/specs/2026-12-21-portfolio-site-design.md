@@ -157,8 +157,11 @@ Case study pages:
   "available from January 2027"; on/after 1 Jan 2027 it changes to "available now" (a content
   edit + push).
 - **Spot My Kid screenshots:** OK to use as published on the Chrome Web Store (children's names /
-  group name visible). Source: `class-photo-filter/screenshots/` and `screenshots/store/`.
-  Ohad may also provide a screen recording.
+  group name visible). Sources: `source-assets/spot-my-kid/` in this repo (4 screenshots Ohad
+  supplied: WhatsApp album label, review panel, match grid, add-watch form), plus
+  `class-photo-filter/screenshots/` and `screenshots/store/`. Ohad may also provide a screen recording.
+- `whatsapp-album-label.png` is Ohad's cropped version: bottom of the album, the message, and the
+  "Geva 6 ✓" label only. No group header, names or phone numbers of other parents.
 - **Sentimentor:** the sign-in wall is acceptable; the card shows a screen recording of the app
   plus the live link with a sign-in note.
 - **Source links:** both repos are linked (URLs in section 1).
