@@ -1,7 +1,9 @@
 import type { ImageMetadata } from 'astro';
 import type { Locale, Localized } from '../i18n/locale';
 import sentimentorDiagram from '../assets/diagrams/sentimentor.svg';
+import sentimentorDiagramPhone from '../assets/diagrams/sentimentor.phone.svg';
 import xcapsDiagram from '../assets/diagrams/x-caps.svg';
+import xcapsDiagramPhone from '../assets/diagrams/x-caps.phone.svg';
 import sentimentorDashboard from '../assets/sentimentor/dashboard.png';
 import smkAlbum from '../assets/spot-my-kid/whatsapp-album-label.png';
 import smkReview from '../assets/spot-my-kid/panel-review-matches.png';
@@ -25,9 +27,10 @@ export interface Shot {
 }
 
 /** Architecture diagram per project (labels stay in English in both languages). */
-export const diagrams: Record<string, Shot> = {
+export const diagrams: Record<string, { src: ImageMetadata; phone: ImageMetadata; alt: Localized }> = {
   sentimentor: {
     src: sentimentorDiagram,
+    phone: sentimentorDiagramPhone,
     alt: {
       en: 'Architecture: the React app calls a Spring Boot orchestrator, which reads YouTube, stores data in MongoDB and sends analysis requests through ActiveMQ to an AI worker that calls OpenAI and replies through the queue.',
       he: 'ארכיטקטורה: אפליקציית React פונה לשירות תזמור ב-Spring Boot, שקורא מ-YouTube, שומר ב-MongoDB ושולח בקשות ניתוח דרך ActiveMQ ל-AI worker שפונה ל-OpenAI ומחזיר תשובות דרך התור.',
@@ -35,6 +38,7 @@ export const diagrams: Record<string, Shot> = {
   },
   'x-caps': {
     src: xcapsDiagram,
+    phone: xcapsDiagramPhone,
     alt: {
       en: 'Architecture: mobile apps call a NestJS API process; a separate worker process consumes Redis/BullMQ jobs, runs ffmpeg and sends push notifications; both use Postgres with PostGIS; media moves directly between the apps and S3-compatible storage through presigned URLs.',
       he: 'ארכיטקטורה: אפליקציות המובייל פונות לתהליך API ב-NestJS; תהליך worker נפרד צורך משימות מ-Redis/BullMQ, מריץ ffmpeg ושולח התראות push; שניהם עובדים מול Postgres עם PostGIS; המדיה עוברת ישירות בין האפליקציות לאחסון תואם S3 דרך כתובות חתומות.',

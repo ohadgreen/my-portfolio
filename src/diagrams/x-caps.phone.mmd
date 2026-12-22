@@ -1,0 +1,12 @@
+flowchart TB
+    APPS["Mobile apps<br/>customer +<br/>photographer"] -->|REST + JWT| API
+    API["API process (NestJS)<br/>auth, discovery,<br/>bookings"]
+    API -->|one-time<br/>codes| SMS["SMS"]
+    API --> PG[("Postgres<br/>+ PostGIS")]
+    API -->|jobs| R[["Redis +<br/>BullMQ"]]
+    R --> WK["Worker process (NestJS)<br/>queues + scheduler"]
+    PG <--> WK
+    WK --> FF["ffmpeg<br/>preview +<br/>watermark"]
+    WK --> PUSH["Push"]
+    WK --> S3[("S3-compatible<br/>storage")]
+    S3 <-->|presigned URLs| APPS2["Mobile apps"]

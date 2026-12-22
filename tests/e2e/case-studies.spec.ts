@@ -53,6 +53,31 @@ for (const locale of locales) {
         await page.goto(path);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
       });
+
+      test('back links are comfortable to tap', async ({ page }) => {
+        await page.goto(path);
+        const box = await page.locator('.back a').first().boundingBox();
+        expect(box!.height).toBeGreaterThanOrEqual(24);
+      });
+
+      if (slug !== 'spot-my-kid') {
+        test('the architecture diagram fits and its text is readable', async ({ page }) => {
+          await page.goto(path);
+          const img = page.locator('figure.diagram img');
+          await img.scrollIntoViewIfNeeded();
+          await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeTruthy();
+          const m = await page.locator('figure.diagram').evaluate((fig) => {
+            const i = fig.querySelector('img')!;
+            return { hidden: fig.scrollWidth - fig.clientWidth, shown: i.getBoundingClientRect().width, src: i.currentSrc };
+          });
+          // The SVG's own width: naturalWidth is density-corrected inside <picture>.
+          const svg = await (await page.request.get(m.src)).text();
+          const natural = Number(svg.match(/^<svg[^>]*? width="(\d+)"/)![1]);
+          const font = Number(svg.match(/mermaid-fontSize,(\d+)px/)![1]);
+          expect(m.hidden).toBeLessThanOrEqual(0);
+          expect((font * m.shown) / natural).toBeGreaterThanOrEqual(10);
+        });
+      }
     });
   }
 

@@ -1,4 +1,5 @@
 // Renders every src/diagrams/*.mmd to src/assets/diagrams/*.svg with Mermaid in headless Chrome.
+// <name>.phone.mmd is the narrow, vertical drawing of <name>.mmd that phones get.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { launchChrome } from './lib/browser.mjs';
@@ -21,6 +22,8 @@ function withSize(svg, id) {
     .replace(/^<svg /, `<svg width="${w}" height="${h}" `)
     .replace(/^(<svg[^>]*>)/, `$1<style>#d-${id}{${rootStyle}}</style>`);
 }
+/** Larger text and tighter spacing, so the drawing is readable at phone width. */
+const PHONE_LAYOUT = '%%{init: {"themeVariables": {"fontSize": "19px"}, "flowchart": {"nodeSpacing": 18, "rankSpacing": 34, "padding": 8}}}%%\n';
 const outDir = 'src/assets/diagrams';
 const browser = await launchChrome();
 const page = await browser.newPage();
@@ -45,9 +48,11 @@ await page.evaluate(() =>
 );
 for (const file of readdirSync(srcDir).filter((f) => f.endsWith('.mmd'))) {
   const code = readFileSync(join(srcDir, file), 'utf8');
-  const id = basename(file, '.mmd');
-  const svg = await page.evaluate(async ([i, c]) => (await window.mermaid.render(`d-${i}`, c)).svg, [id, code]);
-  writeFileSync(join(outDir, `${id}.svg`), withSize(svg, id));
-  console.log(`wrote ${outDir}/${id}.svg`);
+  const name = basename(file, '.mmd');
+  const id = name.replace('.', '-');
+  const phone = name.endsWith('.phone');
+  const svg = await page.evaluate(async ([i, c]) => (await window.mermaid.render(`d-${i}`, c)).svg, [id, phone ? PHONE_LAYOUT + code : code]);
+  writeFileSync(join(outDir, `${name}.svg`), withSize(svg, id));
+  console.log(`wrote ${outDir}/${name}.svg`);
 }
 await browser.close();

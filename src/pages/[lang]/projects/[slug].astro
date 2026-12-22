@@ -54,7 +54,10 @@ const caption = d.media.kind === 'images' && d.media.concept ? t(locale, 'xcaps.
       diagram && (
         <figure class="diagram">
           <figcaption>{t(locale, 'case.architecture')}</figcaption>
-          <Image src={diagram.src} alt={diagram.alt[locale]} />
+          <picture>
+            <source media="(max-width: 700px)" srcset={diagram.phone.src} width={diagram.phone.width} height={diagram.phone.height} />
+            <Image src={diagram.src} alt={diagram.alt[locale]} />
+          </picture>
         </figure>
       )
     }
