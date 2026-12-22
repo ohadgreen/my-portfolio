@@ -42,7 +42,7 @@ Every English string has a Hebrew twin next to it; change both.
 
 Cloudflare (a Worker that only serves static files) builds and publishes every push to `main`: build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to publish `dist/`; the Node version comes from `.nvmrc`.
 
-The site's public address is set by the `SITE_URL` environment variable in Cloudflare (it feeds the sitemap, link previews and the CV's links). The fallback in `astro.config.mjs` is `https://my-portfolio.ohad-green.workers.dev`.
+The site's public address is set by the `SITE_URL` environment variable in Cloudflare (it feeds the sitemap, link previews and the CV's links). The fallback in `astro.config.mjs` is `https://ohadgreen-swe.dev`.
 
 ## On 1 January 2027
 

@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://my-portfolio.ohad-green.workers.dev',
+  site: process.env.SITE_URL ?? 'https://ohadgreen-swe.dev',
   output: 'static',
   integrations: [
     sitemap({
