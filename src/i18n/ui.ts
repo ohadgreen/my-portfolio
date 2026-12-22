@@ -18,7 +18,7 @@ const en = {
   'hero.cta.contact': 'Get in touch',
   'hero.cta.cv': 'Download CV (PDF)',
   'projects.title': 'Projects',
-  'projects.lede': 'Example projecs I built on my own time: two running in production, one on the way.',
+  'projects.lede': 'Example projects I built on my own time: two running in production, one on the way.',
   'project.live': 'Open the live site',
   'project.signInNote': 'Sign in with Google to try it',
   'project.store': 'Get it on the Chrome Web Store',

@@ -5,7 +5,7 @@ title: X-Caps
 tagline: Book a photographer on the spot. Surfers, riders, skaters and runners find a pro nearby, book a time slot and get the footage on their phone.
 points:
   - Geo search shows the photographers available near you right now, using Postgres and PostGIS.
-  - "Booking stays correct under load"
+  - "Booking stays correct under load."
   - An upload pipeline cuts a watermarked preview clip with ffmpeg, and the full footage unlocks after purchase.
   - SMS login, push notifications and Hebrew/English are built in. The mobile app is in design.
 tags: [NestJS, TypeScript, PostgreSQL, PostGIS, Redis, BullMQ, ffmpeg, S3]
@@ -36,8 +36,8 @@ The backend was first designed around drone operators filming at scenic spots. T
 
 ## Backend highlights
 
-- **Correct under contention.** Capacity is the number of open slot rows, and one `FOR UPDATE SKIP LOCKED` query picks a slot and its photographer at once.
-- **Two processes, one rule.** Saparation of concerns: the API serves HTTP and the worker runs background work. The split is enforced by how the modules are wired
+- **Correct under contention.** Capacity is the number of open slot rows, and one `FOR UPDATE SKIP LOCKED` query picks a slot and its photographer at once. A test fires 12 concurrent bookings at a capacity-2 slot and requires exactly 2 winners, with two different photographers.
+- **Two processes, one rule.** Separation of concerns: the API serves HTTP and the worker runs background work. The split is enforced by how the modules are wired.
 - **Postgres owns time, the queue owns dispatch.** Anything due later is found by a scan on a scheduler tick, so a Redis restart can never silently forget a notification.
 - **Bytes never pass through the server.** Uploads and downloads use presigned URLs directly against S3-compatible storage. The same code runs on Hetzner, Cloudflare R2, MinIO and AWS.
 - **Bilingual from the database up.** Display text is stored in every supported language, and errors carry codes that the apps translate, never server-built sentences.

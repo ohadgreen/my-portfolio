@@ -2,7 +2,7 @@
 project: spot-my-kid
 order: 2
 title: Spot My Kid
-tagline: Parents get lots of class photos a week on WhatsApp. Spot My Kid finds the ones with your child, automatically and privately.
+tagline: Parents get lots of class photos every week on WhatsApp. Spot My Kid finds the ones with your child, automatically and privately.
 points:
   - Watches your WhatsApp groups in the background and alerts you when new photos of your child arrive.
   - Face detection and recognition run entirely in the browser, with ONNX models on WebAssembly. No photo ever leaves the computer.
