@@ -2,7 +2,7 @@
   // Cloudflare publishes the built site (dist/) as static files; there is no server code.
   // "name" must match the project's name in the Cloudflare dashboard.
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
-  "name": "ohad-portfolio",
+  "name": "my-portfolio",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
