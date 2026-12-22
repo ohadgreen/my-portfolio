@@ -7,7 +7,7 @@ points:
   - Pick a video or a search topic, and an LLM scores the sentiment toward the exact subject you name, like “the iPhone camera”.
   - "Microservices: a Spring Boot orchestrator and an AI worker talk over ActiveMQ, so slow LLM calls never block the app, and scaling up is as simple as adding more AI workers."
   - Trend analysis runs in the background over a date range and survives restarts.
-  - Runs in Docker Compose on a Hetzner server, auto-deployed from GitHub and monitored with Prometheus and Grafana.
+  - Runs in Docker Compose on a Hetzner server, auto-deployed from GitHub, with key metrics exposed in Prometheus format.
 tags: [Java 21, Spring Boot, Spring AI, OpenAI, ActiveMQ, MongoDB, React, Docker]
 status: live
 links:
@@ -41,7 +41,7 @@ You can analyse one video or a whole topic.
 
 ## Running it in production
 
-The whole stack runs in Docker Compose on a single Hetzner server, and GitHub Actions tests and deploys every merge to main. Prometheus and Grafana track request latency, queue backlog, LLM latency and token usage. Tokens are what this product costs to run.
+The whole stack runs in Docker Compose on a single Hetzner server, and GitHub Actions tests and deploys every merge to main. Both services expose key metrics in Prometheus format, such as request latency, LLM latency and token usage. Tokens are what this product costs to run. Grafana dashboards are planned next.
 
 ## What I’d do next
 

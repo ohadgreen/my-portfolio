@@ -28,6 +28,12 @@ test('/cv-print/ has the CV and no phone number', async ({ page }) => {
   for (const s of ['Ohad Green', 'ohad.green@gmail.com', 'Novidea', 'Sep 2024', 'Dec 2026', 'Ben-Gurion']) expect(text).toContain(s);
 });
 
+test('/cv-print/ shows the architecture behind Sentimentor', async ({ page }) => {
+  await page.goto('/cv-print/');
+  const entry = page.locator('li', { hasText: 'YouTube Sentimentor' }).first();
+  for (const label of ['Microservices:', 'Scalability:', 'Observability:', 'Trade-offs:']) await expect(entry).toContainText(label);
+});
+
 test('sitemap lists the real pages only', async ({ request }) => {
   const index = await (await request.get('/sitemap-index.xml')).text();
   const maps = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
