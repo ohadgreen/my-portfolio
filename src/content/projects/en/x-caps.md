@@ -2,10 +2,10 @@
 project: x-caps
 order: 3
 title: X-Caps
-tagline: Book a photographer on the spot. Surfers, riders and runners find a pro nearby, book 15 minutes and get the footage on their phone.
+tagline: Book a photographer on the spot. Surfers, riders, skaters and runners find a pro nearby, book a time slot and get the footage on their phone.
 points:
   - Geo search shows the photographers available near you right now, using Postgres and PostGIS.
-  - "Booking stays correct under load: 12 people racing for 2 slots get exactly 2 bookings."
+  - "Booking stays correct under load"
   - An upload pipeline cuts a watermarked preview clip with ffmpeg, and the full footage unlocks after purchase.
   - SMS login, push notifications and Hebrew/English are built in. The mobile app is in design.
 tags: [NestJS, TypeScript, PostgreSQL, PostGIS, Redis, BullMQ, ffmpeg, S3]
@@ -31,13 +31,13 @@ The backend was first designed around drone operators filming at scenic spots. T
 
 - **Photographers check in** at a location and publish their availability as 15-minute slots.
 - **Customers search nearby.** A geographic query finds the open slots within walking distance.
-- **Booking** picks a slot and assigns a photographer in a single database statement. A few minutes before the session, a push notification asks the customer to confirm they’re ready.
+- **Booking** picks a slot and assigns a photographer in a single database statement.
 - **After the shoot** the photographer uploads straight to storage. A worker cuts a short preview, stamps a watermark on it and notifies the customer. The full-resolution file is released only after purchase.
 
 ## Backend highlights
 
-- **Correct under contention.** Capacity is the number of open slot rows, and one `FOR UPDATE SKIP LOCKED` query picks a slot and its photographer at once. A test fires 12 concurrent bookings at a capacity-2 slot and requires exactly 2 winners, with two different photographers.
-- **Two processes, one rule.** The API never runs background work, and the worker never serves HTTP. The split is enforced by how the modules are wired, not by a configuration flag that could be set wrong.
+- **Correct under contention.** Capacity is the number of open slot rows, and one `FOR UPDATE SKIP LOCKED` query picks a slot and its photographer at once.
+- **Two processes, one rule.** Saparation of concerns: the API serves HTTP and the worker runs background work. The split is enforced by how the modules are wired
 - **Postgres owns time, the queue owns dispatch.** Anything due later is found by a scan on a scheduler tick, so a Redis restart can never silently forget a notification.
 - **Bytes never pass through the server.** Uploads and downloads use presigned URLs directly against S3-compatible storage. The same code runs on Hetzner, Cloudflare R2, MinIO and AWS.
 - **Bilingual from the database up.** Display text is stored in every supported language, and errors carry codes that the apps translate, never server-built sentences.

@@ -22,9 +22,9 @@ export const experience: Role[] = [
     end: '2026-12',
     summary: {
       en: 'Feature owner across the full lifecycle: architecture, design, development and support. Introduced AI-assisted development to the team (GitHub Copilot, Cursor, Claude Code) and built AI automations with Skills and MCPs that cut time and errors in routine work.',
-      he: 'אחראי פיצ׳רים לאורך כל מחזור החיים: ארכיטקטורה, תכנון, פיתוח ותמיכה. הטמעתי בצוות פיתוח בעזרת AI (GitHub Copilot, Cursor, Claude Code) ובניתי אוטומציות AI עם Skills ו-MCP שחוסכות זמן וטעויות בעבודה השוטפת.',
+      he: 'אחריות על פיצ׳רים לאורך כל מחזור החיים: ארכיטקטורה, תכנון, פיתוח ותמיכה. הטמעתי בצוות פיתוח בעזרת AI (GitHub Copilot, Cursor, Claude Code) ובניתי אוטומציות AI עם Skills ו-MCP שחוסכות זמן וטעויות בעבודה השוטפת.',
     },
-    tech: ['Claude Code', 'Cursor', 'GitHub Copilot', 'MCP'],
+    tech: ['Salesforce', 'Claude Code', 'Cursor', 'GitHub Copilot', 'MCP'],
   },
   {
     company: 'Enabley.io',
@@ -60,7 +60,7 @@ export const experience: Role[] = [
       en: 'Web applications for point-of-purchase management systems used in gas stations.',
       he: 'אפליקציות web למערכות ניהול נקודות מכירה בתחנות דלק.',
     },
-    tech: [],
+    tech: ['Java', 'Spring', 'MySQL', 'Angular'],
   },
   {
     company: 'eBay',
@@ -70,7 +70,7 @@ export const experience: Role[] = [
     end: '2018-12',
     summary: {
       en: 'ETL processes integrating large data sets into eBay’s product database. Led a team of three developers: task planning, prioritization, design and code reviews.',
-      he: 'תהליכי ETL לשילוב מאגרי נתונים גדולים בבסיס נתוני המוצרים של eBay. הובלת צוות של שלושה מפתחים: חלוקת משימות, תעדוף, תכנון וסקירות קוד.',
+      he: 'תהליכי ETL לשילוב מאגרי נתונים גדולים בבסיס נתוני המוצרים של eBay. הובלת צוות של שלושה מפתחים: חלוקת משימות, תעדוף, תכנון וקוד-ריוויו.',
     },
     tech: ['Java', 'Spring', 'PL/SQL', 'Oracle', 'Talend'],
   },
