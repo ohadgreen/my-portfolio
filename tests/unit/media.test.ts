@@ -1,5 +1,7 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import ffmpeg from 'ffmpeg-static';
 import matter from 'gray-matter';
 import { describe, expect, it } from 'vitest';
 
@@ -21,6 +23,17 @@ describe('video media', () => {
       expect(existsSync(video), `${file}: ${media.src}`).toBe(true);
       expect(existsSync(poster), `${file}: ${media.poster}`).toBe(true);
       expect(statSync(video).size, `${file}: ${media.src} size`).toBeLessThanOrEqual(MAX);
+    }
+  });
+
+  it('no video has black bars at its sides', () => {
+    for (const src of new Set(videoMedia.map((v) => v.media.src))) {
+      const args = ['-loglevel', 'error', '-ss', '2', '-i', join(root, 'public', src), '-frames:v', '1'];
+      const frame = execFileSync(ffmpeg!, [...args, '-vf', 'scale=100:50,format=gray', '-f', 'rawvideo', '-'] );
+      for (const x of [0, 99]) {
+        const column = Array.from({ length: 50 }, (_, y) => frame[y * 100 + x]);
+        expect(Math.max(...column), `${src}, column ${x}`).toBeGreaterThan(60);
+      }
     }
   });
 

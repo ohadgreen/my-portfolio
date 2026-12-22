@@ -34,7 +34,7 @@ Every English string has a Hebrew twin next to it; change both.
 | `npm run capture` | `public/cv/Ohad-Green-CV.pdf`, `public/og/{en,he}.png` (link previews) | profile, experience, or project titles/taglines |
 | `npm run mockups` | `src/assets/x-caps/{en,he}/*.png` | `mockups/x-caps/*` |
 | `npm run diagrams` | `src/assets/diagrams/*.svg` | `src/diagrams/*.mmd` |
-| `npm run video -- <input.mp4> <name> [--poster <image>]` | `public/media/<name>.mp4` and its poster | a new screen recording |
+| `npm run video -- <input.mp4> <name> [--poster <image>] [--crop <w:h:x:y>]` | `public/media/<name>.mp4` and its poster | a new screen recording |
 
 `capture`, `mockups` and `diagrams` drive the local Google Chrome.
 
