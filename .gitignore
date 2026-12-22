@@ -31,3 +31,6 @@ review/
 
 # editor local history
 .history/
+
+# Cloudflare local cache
+.wrangler/
