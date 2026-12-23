@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Contact from '../../../components/Contact.astro';
 import Header from '../../../components/Header.astro';
+import ProjectLinks from '../../../components/ProjectLinks.astro';
 import ProjectMedia from '../../../components/ProjectMedia.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import type { Locale } from '../../../i18n/locale';
@@ -35,16 +36,7 @@ const caption = d.media.kind === 'images' && d.media.concept ? t(locale, 'xcaps.
       <h1><bdi>{d.title}</bdi></h1>
       {d.status === 'in-progress' && <p class="badge">{t(locale, 'xcaps.badge')}</p>}
       <p class="tagline">{d.tagline}</p>
-      <p class="links">
-        {d.links.live && (
-          <span class="live">
-            <a href={d.links.live} target="_blank" rel="noopener">{t(locale, 'project.live')}</a>
-            {d.links.signIn && <small>{t(locale, 'project.signInNote')}</small>}
-          </span>
-        )}
-        {d.links.store && <a href={d.links.store} target="_blank" rel="noopener">{t(locale, 'project.store')}</a>}
-        {d.links.source && <a href={d.links.source} target="_blank" rel="noopener">{t(locale, 'project.source')}</a>}
-      </p>
+      <ProjectLinks project={entry} locale={locale} />
     </header>
     <ProjectMedia media={d.media} caption={caption} />
     <article class="prose">

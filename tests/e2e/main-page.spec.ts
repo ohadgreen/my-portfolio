@@ -61,6 +61,11 @@ for (const locale of locales) {
       expect(new Set(loaded)).toEqual(new Set(['Google Sans Variable']));
     });
 
+    test('ends with the contact panel, without a footer note', async ({ page }) => {
+      await expect(page.locator('body')).not.toContainText('Cloudflare');
+      await expect(page.locator('.site-footer')).toHaveCount(0);
+    });
+
     test('experience dates are direction-isolated', async ({ page }) => {
       const dates = page.locator('.role-dates').first();
       expect(await dates.evaluate((el) => el.tagName)).toBe('BDI');
@@ -101,6 +106,27 @@ for (const locale of locales) {
             .toBe(true);
           await expect(links.last()).toBeInViewport();
         }
+      });
+    });
+  }
+
+  for (const [width, photo] of [[1280, 207], [360, 150], [320, 150]]) {
+    test.describe(`/${locale}/ at ${width}px`, () => {
+      test.use({ viewport: { width, height: 800 } });
+      test('project links are short and share one line', async ({ page }) => {
+        await page.goto(`/${locale}/`);
+        const [study, code, live, store] = { en: ['Case study', 'Source code', 'Live site', 'Chrome store'], he: ['מקרה בוחן', 'קוד מקור', 'האתר', 'חנות Chrome'] }[locale];
+        for (const [project, names] of Object.entries({ sentimentor: [study, code, live], 'spot-my-kid': [study, code, store], 'x-caps': [study, code] })) {
+          const links = page.locator(`[data-project="${project}"] .links a`);
+          await expect(links).toHaveText(names);
+          const tops = await links.evaluateAll((as) => as.map((a) => Math.round(a.getBoundingClientRect().top)));
+          expect(new Set(tops).size, project).toBe(1);
+        }
+      });
+      test('the profile photo is small', async ({ page }) => {
+        await page.goto(`/${locale}/`);
+        const box = (await page.locator('.hero-photo img').boundingBox())!;
+        expect(Math.abs(box.width - photo)).toBeLessThanOrEqual(3);
       });
     });
   }

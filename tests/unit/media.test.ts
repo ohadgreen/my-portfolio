@@ -37,6 +37,17 @@ describe('video media', () => {
     }
   });
 
+  it('no video has a grey edge left over from cropping', () => {
+    const mean = (src: string, x: string) => {
+      const args = ['-loglevel', 'error', '-ss', '2', '-i', join(root, 'public', src), '-frames:v', '1'];
+      const column = execFileSync(ffmpeg!, [...args, '-vf', `format=gray,crop=1:ih:${x}:0`, '-f', 'rawvideo', '-']);
+      return column.reduce((sum, v) => sum + v, 0) / column.length;
+    };
+    for (const src of new Set(videoMedia.map((v) => v.media.src))) {
+      for (const [edge, inside] of [['0', '6'], ['iw-1', 'iw-7']]) expect(mean(src, inside) - mean(src, edge), `${src}, ${edge}`).toBeLessThan(20);
+    }
+  });
+
   it('Sentimentor uses its screen recording', () => {
     expect(videoMedia.map((v) => v.file).sort()).toEqual(['en/sentimentor.md', 'he/sentimentor.md']);
   });

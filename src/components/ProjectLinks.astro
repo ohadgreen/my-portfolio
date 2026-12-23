@@ -1,0 +1,17 @@
+---
+import type { Locale } from '../i18n/locale';
+import { t } from '../i18n/ui';
+import type { Project } from '../lib/projects';
+
+interface Props { project: Project; locale: Locale; /** Also link to the case study. */ caseStudy?: boolean }
+const { project, locale, caseStudy = false } = Astro.props;
+const { links, project: slug } = project.data;
+---
+
+<p class="links">
+  {caseStudy && <a class="study" href={`/${locale}/projects/${slug}/`}>{t(locale, 'project.caseStudy')}</a>}
+  {links.source && <a href={links.source} target="_blank" rel="noopener">{t(locale, 'project.source')}</a>}
+  {links.live && <a href={links.live} target="_blank" rel="noopener">{t(locale, 'project.live')}</a>}
+  {links.store && <a href={links.store} target="_blank" rel="noopener">{t(locale, 'project.store')}</a>}
+</p>
+{links.signIn && <p class="links-note">{t(locale, 'project.signInNote')}</p>}

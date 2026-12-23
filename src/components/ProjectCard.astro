@@ -2,6 +2,7 @@
 import type { Locale } from '../i18n/locale';
 import { t } from '../i18n/ui';
 import { projectHue, type Project } from '../lib/projects';
+import ProjectLinks from './ProjectLinks.astro';
 import ProjectMedia from './ProjectMedia.astro';
 import SentimentorDiagram from './SentimentorDiagram.astro';
 
@@ -22,16 +23,6 @@ const caption = d.media.kind === 'images' && d.media.concept ? t(locale, 'xcaps.
     <p class="tagline">{d.tagline}</p>
     <ul class="points">{d.points.map((p) => <li>{p}</li>)}</ul>
     <ul class="tags" aria-label="Tech">{d.tags.map((tag) => <li dir="ltr">{tag}</li>)}</ul>
-    <p class="links">
-      <a class="case" href={`/${locale}/projects/${d.project}/`}>{t(locale, 'project.caseStudy')}</a>
-      {d.links.live && (
-        <span class="live">
-          <a href={d.links.live} target="_blank" rel="noopener">{t(locale, 'project.live')}</a>
-          {d.links.signIn && <small>{t(locale, 'project.signInNote')}</small>}
-        </span>
-      )}
-      {d.links.store && <a href={d.links.store} target="_blank" rel="noopener">{t(locale, 'project.store')}</a>}
-      {d.links.source && <a href={d.links.source} target="_blank" rel="noopener">{t(locale, 'project.source')}</a>}
-    </p>
+    <ProjectLinks project={project} locale={locale} caseStudy />
   </div>
 </article>
