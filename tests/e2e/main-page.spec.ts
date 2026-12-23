@@ -36,15 +36,16 @@ for (const locale of locales) {
       await expect(x.locator(`a[href="/${locale}/projects/x-caps/"]`)).toHaveCount(1);
     });
 
-    test('Sentimentor card warns about the Google sign-in', async ({ page }) => {
-      await expect(page.locator('[data-project="sentimentor"]')).toContainText(t(locale, 'project.signInNote'));
+    test('Sentimentor card has no sign-in note, and Backend names the cloud providers', async ({ page }) => {
+      await expect(page.locator('[data-project="sentimentor"]')).not.toContainText(/Sign in with Google|להתחבר עם Google/);
+      await expect(page.locator('#services .service').first()).toContainText('AWS');
     });
 
     test('Sentimentor card shows its architecture under the recording', async ({ page }) => {
       const card = page.locator('[data-project="sentimentor"]');
       const diagram = card.locator('.card-diagram svg');
       await expect(diagram).toHaveAttribute('role', 'img');
-      for (const part of ['Handler', 'Worker', 'ActiveMQ', 'MongoDB', 'YouTube API']) await expect(diagram).toContainText(part);
+      for (const part of ['Handler', 'Worker', 'ActiveMQ', 'MongoDB', 'YouTube API', 'LLM']) await expect(diagram).toContainText(part);
       const video = (await card.locator('video').boundingBox())!;
       const box = (await card.locator('.card-diagram').boundingBox())!;
       expect(box.y).toBeGreaterThanOrEqual(video.y + video.height);
@@ -64,6 +65,11 @@ for (const locale of locales) {
     test('ends with the contact panel, without a footer note', async ({ page }) => {
       await expect(page.locator('body')).not.toContainText('Cloudflare');
       await expect(page.locator('.site-footer')).toHaveCount(0);
+    });
+
+    test('Novidea lists Apex and LWC, not Copilot or Cursor, in its stack', async ({ page }) => {
+      const stack = page.locator('.timeline > li').first().locator('.tags li');
+      await expect(stack).toHaveText(['Salesforce', 'Apex', 'LWC', 'Claude Code', 'MCP']);
     });
 
     test('experience dates are direction-isolated', async ({ page }) => {
@@ -123,10 +129,12 @@ for (const locale of locales) {
           expect(new Set(tops).size, project).toBe(1);
         }
       });
-      test('the profile photo is small', async ({ page }) => {
+      test('the profile photo is small and round', async ({ page }) => {
         await page.goto(`/${locale}/`);
         const box = (await page.locator('.hero-photo img').boundingBox())!;
         expect(Math.abs(box.width - photo)).toBeLessThanOrEqual(3);
+        expect(Math.abs(box.width - box.height)).toBeLessThan(1);
+        await expect(page.locator('.hero-photo img')).toHaveCSS('border-radius', '50%');
       });
     });
   }

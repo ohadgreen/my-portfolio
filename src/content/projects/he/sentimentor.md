@@ -12,7 +12,6 @@ tags: [Java 21, Spring Boot, Spring AI, OpenAI, ActiveMQ, MongoDB, React, Docker
 status: live
 links:
   live: https://ytsentimentor.com/
-  signIn: true
   source: https://github.com/ohadgreen/sentimentor-3m
 media:
   kind: video

@@ -11,8 +11,8 @@ export const services: Service[] = [
     id: 'backend',
     title: { en: 'Backend systems and APIs', he: 'מערכות backend ו-API' },
     evidence: {
-      en: 'Ten years of Java/Spring backends, plus Node, including SaaS platforms built to scale with growing demand.',
-      he: 'עשר שנים של backend ב-Java/Spring, וגם Node, כולל פלטפורמות SaaS שהיו צריכות לעמוד בעומס פרודקשן הולך וגדל.',
+      en: 'Ten years of Java/Spring backends, plus Node, including SaaS platforms built to scale with growing demand. Cloud experience with AWS (ECS, Kubernetes, SQS) and Hetzner.',
+      he: 'עשר שנים של backend ב-Java/Spring, וגם Node, כולל פלטפורמות SaaS שהיו צריכות לעמוד בעומס פרודקשן הולך וגדל. ניסיון בענן: AWS, כולל ECS, Kubernetes ו-SQS, וגם Hetzner.',
     },
   },
   {

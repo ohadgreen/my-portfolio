@@ -24,7 +24,7 @@ export const experience: Role[] = [
       en: 'Feature owner across the full lifecycle: architecture, design, development and support. Introduced AI-assisted development to the team (GitHub Copilot, Cursor, Claude Code) and built AI automations with Skills and MCPs that cut time and errors in routine work.',
       he: 'אחריות על פיצ׳רים לאורך כל מחזור החיים: ארכיטקטורה, תכנון, פיתוח ותמיכה. הטמעתי בצוות פיתוח בעזרת AI (GitHub Copilot, Cursor, Claude Code) ובניתי אוטומציות AI עם Skills ו-MCP שחוסכות זמן וטעויות בעבודה השוטפת.',
     },
-    tech: ['Salesforce', 'Claude Code', 'Cursor', 'GitHub Copilot', 'MCP'],
+    tech: ['Salesforce', 'Apex', 'LWC', 'Claude Code', 'MCP'],
   },
   {
     company: 'Enabley.io',

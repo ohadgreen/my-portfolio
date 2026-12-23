@@ -15,7 +15,6 @@ const projects = defineCollection({
       status: z.enum(['live', 'in-progress']),
       links: z.object({
         live: z.url().optional(),
-        signIn: z.boolean().optional(),
         store: z.url().optional(),
         source: z.url().optional(),
       }),

@@ -9,7 +9,7 @@ const { locale } = Astro.props;
 ---
 
 <div class="card-diagram">
-  <svg viewBox="-2 0 404 196" role="img" aria-label={t(locale, 'sentimentor.diagramAlt')}>
+  <svg viewBox="-2 2 404 164" role="img" aria-label={t(locale, 'sentimentor.diagramAlt')}>
     <defs>
       <marker id="sd-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0 0.5 8 4 0 7.5z" class="head"></path>
@@ -17,53 +17,58 @@ const { locale } = Astro.props;
     </defs>
 
     <g class="wires">
-      <path d="M113 33h29"></path>
-      <path d="M258 33h28"></path>
-      <path d="M182 64v65"></path>
-      <path d="M218 130v-64"></path>
-      <path d="M251 152h35"></path>
-      <path d="M287 172h-34"></path>
+      <path d="M106 33h26"></path>
+      <path d="M252 33h25"></path>
+      <path d="M146 64v37"></path>
+      <path d="M168 102v-36"></path>
+      <path d="M185 124h25"></path>
+      <path d="M211 144h-24"></path>
+      <path d="M314 134h24"></path>
     </g>
-    <text class="wire-label" x="174" y="101" text-anchor="end">requests</text>
-    <text class="wire-label" x="226" y="101">results</text>
+    <text class="wire-label" x="138" y="87" text-anchor="end">requests</text>
+    <text class="wire-label" x="176" y="87">results</text>
 
     <g class="infra">
-      <rect x="1" y="4" width="111" height="58" rx="10"></rect>
-      <text class="name" x="56.5" y="30">YouTube API</text>
-      <text x="56.5" y="48">comments</text>
+      <rect x="1" y="4" width="104" height="58" rx="10"></rect>
+      <text class="name" x="53" y="30">YouTube API</text>
+      <text x="53" y="48">comments</text>
     </g>
 
-    <g class="service">
-      <rect x="144" y="4" width="112" height="58" rx="10"></rect>
-      <text class="name" x="200" y="30">Handler</text>
-      <text x="200" y="48">Spring Boot service</text>
-    </g>
-
-    <g class="infra">
-      <path d="M288 13v40c0 5 25 9 55.5 9s55.5-4 55.5-9v-40"></path>
-      <ellipse cx="343.5" cy="13" rx="55.5" ry="9"></ellipse>
-      <text class="name" x="343.5" y="39">MongoDB</text>
-      <text x="343.5" y="55">database</text>
+    <g class="app">
+      <rect x="134" y="4" width="117" height="58" rx="10"></rect>
+      <text class="name" x="192.5" y="30">Handler</text>
+      <text x="192.5" y="48">Spring Boot service</text>
     </g>
 
     <g class="infra">
-      <rect x="1" y="132" width="249" height="60" rx="30"></rect>
-      <text class="name" x="125.5" y="158">ActiveMQ</text>
-      <text x="125.5" y="176">message queue</text>
+      <path d="M279 13v40c0 5 27 9 60 9s60-4 60-9v-40"></path>
+      <ellipse cx="339" cy="13" rx="60" ry="9"></ellipse>
+      <text class="name" x="339" y="39">MongoDB</text>
+      <text x="339" y="55">database</text>
+    </g>
+
+    <g class="infra">
+      <rect x="1" y="104" width="183" height="60" rx="14"></rect>
+      <text class="name" x="92.5" y="130">ActiveMQ</text>
+      <text x="92.5" y="148">message queue</text>
       <g class="messages">
-        <rect x="24" y="152" width="13" height="20" rx="3"></rect>
-        <rect x="43" y="152" width="13" height="20" rx="3"></rect>
-        <rect x="62" y="152" width="13" height="20" rx="3"></rect>
-        <rect x="176" y="152" width="13" height="20" rx="3"></rect>
-        <rect x="195" y="152" width="13" height="20" rx="3"></rect>
-        <rect x="214" y="152" width="13" height="20" rx="3"></rect>
+        <rect x="12" y="124" width="12" height="20" rx="3"></rect>
+        <rect x="29" y="124" width="12" height="20" rx="3"></rect>
+        <rect x="144" y="124" width="12" height="20" rx="3"></rect>
+        <rect x="161" y="124" width="12" height="20" rx="3"></rect>
       </g>
     </g>
 
-    <g class="service">
-      <rect x="288" y="133" width="111" height="58" rx="10"></rect>
-      <text class="name" x="343.5" y="159">Worker</text>
-      <text x="343.5" y="177">Spring AI service</text>
+    <g class="app">
+      <rect x="212" y="105" width="101" height="58" rx="10"></rect>
+      <text class="name" x="262.5" y="131">Worker</text>
+      <text x="262.5" y="149">Spring AI service</text>
+    </g>
+
+    <g class="infra">
+      <rect x="340" y="105" width="59" height="58" rx="10"></rect>
+      <text class="name" x="369.5" y="131">LLM</text>
+      <text x="369.5" y="149">OpenAI</text>
     </g>
   </svg>
 </div>

@@ -110,8 +110,8 @@ a:hover { color: var(--sky); }
 .button.primary { background: var(--sky); border-color: var(--sky); color: #fff; }
 .button.primary:hover { background: var(--sky-deep); border-color: var(--sky-deep); }
 .hero-photo img {
-  inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
-  border-radius: 20px;
+  inline-size: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 45%;
+  border-radius: 50%;
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
@@ -156,7 +156,7 @@ a:hover { color: var(--sky); }
 .card-diagram .infra > * { stroke: #aeb6c0; stroke-width: 1.25; fill: var(--paper); }
 .card-diagram .infra > text { stroke: none; fill: var(--ink-soft); }
 .card-diagram .infra > .name { fill: var(--ink); }
-.card-diagram .service rect { stroke: var(--hue); stroke-width: 1.75; fill: color-mix(in srgb, var(--hue) 9%, white); }
+.card-diagram .app rect { stroke: var(--hue); stroke-width: 1.75; fill: color-mix(in srgb, var(--hue) 9%, white); }
 .card-diagram .infra .messages { stroke: none; }
 .card-diagram .messages rect { fill: color-mix(in srgb, var(--hue) 35%, white); }
 .card-diagram .wires path { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; marker-end: url(#sd-arrow); }
@@ -174,7 +174,6 @@ a:hover { color: var(--sky); }
 .links { display: flex; flex-wrap: wrap; gap: 0.6rem clamp(0.9rem, 4vw, 1.25rem); margin-block-start: 1.25rem; align-items: baseline; }
 .links .study { font-weight: 600; }
 @media (max-width: 340px) { .links { font-size: 0.95rem; column-gap: 0.7rem; } }
-.links-note { color: var(--ink-soft); font-size: 0.85rem; margin-block-start: 0.3rem; }
 @media (max-width: 860px) {
   .project { grid-template-columns: 1fr; }
   .project:nth-child(even) .visuals { order: 0; }
