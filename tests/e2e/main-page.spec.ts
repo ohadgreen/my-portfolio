@@ -116,7 +116,7 @@ for (const locale of locales) {
     });
   }
 
-  for (const [width, photo] of [[1280, 207], [360, 150], [320, 150]]) {
+  for (const [width, photo] of [[1280, 249], [360, 180], [320, 180]]) {
     test.describe(`/${locale}/ at ${width}px`, () => {
       test.use({ viewport: { width, height: 800 } });
       test('project links are short and share one line', async ({ page }) => {
