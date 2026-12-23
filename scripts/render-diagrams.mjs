@@ -6,6 +6,10 @@ import { launchChrome } from './lib/browser.mjs';
 
 const srcDir = 'src/diagrams';
 
+// An SVG shown through <img> cannot use the page's fonts, so each drawing carries its own copy.
+const font = readFileSync('node_modules/@fontsource-variable/google-sans/files/google-sans-latin-wght-normal.woff2').toString('base64');
+const fontFace = `@font-face{font-family:'Google Sans Variable';font-weight:400 700;src:url(data:font/woff2;base64,${font}) format('woff2')}`;
+
 /**
  * Astro needs width/height on an imported SVG, and its size probe cannot read Mermaid's very long
  * root tag. Set explicit dimensions and move the root's inline style (CSS variables the diagram's
@@ -20,7 +24,7 @@ function withSize(svg, id) {
     .replace(/^(<svg[^>]*?) style="[^"]*"/, '$1')
     .replace(/^(<svg[^>]*?) width="100%"/, '$1')
     .replace(/^<svg /, `<svg width="${w}" height="${h}" `)
-    .replace(/^(<svg[^>]*>)/, `$1<style>#d-${id}{${rootStyle}}</style>`);
+    .replace(/^(<svg[^>]*>)/, `$1<style>${fontFace}#d-${id}{${rootStyle}}</style>`);
 }
 /** Larger text and tighter spacing, so the drawing is readable at phone width. */
 const PHONE_LAYOUT = '%%{init: {"themeVariables": {"fontSize": "19px"}, "flowchart": {"nodeSpacing": 18, "rankSpacing": 34, "padding": 8}}}%%\n';
@@ -28,12 +32,14 @@ const outDir = 'src/assets/diagrams';
 const browser = await launchChrome();
 const page = await browser.newPage();
 await page.setContent('<!doctype html><html><body></body></html>');
+await page.addStyleTag({ content: fontFace });
+await page.evaluate(() => Promise.all([400, 700].map((w) => document.fonts.load(`${w} 16px 'Google Sans Variable'`))));
 await page.addScriptTag({ path: 'node_modules/mermaid/dist/mermaid.min.js' });
 await page.evaluate(() =>
   window.mermaid.initialize({
     startOnLoad: false,
     theme: 'base',
-    fontFamily: 'Rubik Variable, Arial, sans-serif',
+    fontFamily: 'Google Sans Variable, Arial, sans-serif',
     themeVariables: {
       primaryColor: '#e9f2fa',
       primaryBorderColor: '#1f7fc4',

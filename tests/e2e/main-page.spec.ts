@@ -23,7 +23,8 @@ for (const locale of locales) {
     });
 
     test('shows the availability badge and CV download', async ({ page }) => {
-      await expect(page.getByText(t(locale, 'availability.from-jan-2027'))).toBeVisible();
+      const text = { en: 'Open to full-time roles and freelance projects', he: 'פתוח למשרה מלאה ולפרויקטים כפרילנסר' }[locale];
+      await expect(page.locator('.availability')).toHaveText(text);
       await expect(page.locator('a[href="/cv/Ohad-Green-CV.pdf"]')).toHaveCount(1);
     });
 
@@ -37,6 +38,27 @@ for (const locale of locales) {
 
     test('Sentimentor card warns about the Google sign-in', async ({ page }) => {
       await expect(page.locator('[data-project="sentimentor"]')).toContainText(t(locale, 'project.signInNote'));
+    });
+
+    test('Sentimentor card shows its architecture under the recording', async ({ page }) => {
+      const card = page.locator('[data-project="sentimentor"]');
+      const diagram = card.locator('.card-diagram svg');
+      await expect(diagram).toHaveAttribute('role', 'img');
+      for (const part of ['Handler', 'Worker', 'ActiveMQ', 'MongoDB', 'YouTube API']) await expect(diagram).toContainText(part);
+      const video = (await card.locator('video').boundingBox())!;
+      const box = (await card.locator('.card-diagram').boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(video.y + video.height);
+      // Together they fill the column beside the text.
+      const text = (await card.locator('.project-body').boundingBox())!;
+      expect(Math.abs(box.y + box.height - (text.y + text.height))).toBeLessThan(24);
+    });
+
+    test('the text is set in Google Sans', async ({ page }) => {
+      const loaded = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/["']/g, ''));
+      });
+      expect(new Set(loaded)).toEqual(new Set(['Google Sans Variable']));
     });
 
     test('experience dates are direction-isolated', async ({ page }) => {
@@ -57,6 +79,31 @@ for (const locale of locales) {
       expect(unsafe).toBe(0);
     });
   });
+
+  for (const [device, viewport] of Object.entries({ desktop: { width: 1280, height: 800 }, phone: { width: 360, height: 740 } })) {
+    test.describe(`/${locale}/ menu bar on ${device}`, () => {
+      test.use({ viewport });
+      test('stays on top while scrolling and never covers a section title', async ({ page }) => {
+        await page.goto(`/${locale}/`);
+        const bar = page.locator('.site-header');
+        const links = bar.locator('nav a');
+        await expect(links).toHaveCount(4);
+        for (const id of ['projects', 'services', 'experience', 'contact']) {
+          await bar.locator(`nav a[href="#${id}"]`).click();
+          const title = page.locator(`#${id} h2`).first();
+          await expect(title).toBeInViewport();
+          await expect
+            .poll(async () => {
+              const b = (await bar.boundingBox())!;
+              const h = (await title.boundingBox())!;
+              return b.y === 0 && h.y >= b.y + b.height;
+            })
+            .toBe(true);
+          await expect(links.last()).toBeInViewport();
+        }
+      });
+    });
+  }
 
   test.describe(`/${locale}/ on a 360px phone`, () => {
     test.use({ viewport: { width: 360, height: 740 } });

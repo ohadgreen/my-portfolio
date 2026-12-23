@@ -1,6 +1,6 @@
 ---
 // 1200×630 link-preview card. `npm run capture` screenshots it to public/og/<lang>.png.
-import '@fontsource-variable/rubik';
+import '@fontsource-variable/google-sans';
 import { Image } from 'astro:assets';
 import photo from '../../assets/profile.webp';
 import { profile } from '../../data/profile';
@@ -21,7 +21,7 @@ const locale = Astro.params.lang as Locale;
     <title>{profile.name[locale]}</title>
     <style>
       html, body { margin: 0; }
-      body { inline-size: 1200px; block-size: 630px; overflow: hidden; background: #f6f8fa; font-family: 'Rubik Variable', sans-serif; color: #15181d; }
+      body { inline-size: 1200px; block-size: 630px; overflow: hidden; background: #f6f8fa; font-family: 'Google Sans Variable', sans-serif; color: #15181d; }
       .card { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center; block-size: 100%; padding: 0 72px; box-sizing: border-box; border-block-end: 16px solid #1f7fc4; }
       h1 { font-size: 76px; line-height: 1; margin: 0 0 22px; }
       p { margin: 0; }
@@ -35,7 +35,7 @@ const locale = Astro.params.lang as Locale;
       <div>
         <h1>{profile.name[locale]}</h1>
         <p class="headline">{profile.headline[locale]}</p>
-        <p class="avail">{t(locale, `availability.${profile.availability}`)}</p>
+        <p class="avail">{t(locale, 'availability')}</p>
       </div>
       <Image src={photo} alt="" widths={[760]} sizes="380px" loading="eager" />
     </div>

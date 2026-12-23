@@ -10,7 +10,8 @@ const base = home ? '' : `/${locale}/`;
 ---
 
 <a class="skip" href="#main">{t(locale, 'nav.skip')}</a>
-<header class="site-header wrap">
+<header class="site-header">
+  <div class="bar wrap">
   <a class="brand" href={`/${locale}/`}>{profile.name[locale]}</a>
   <nav aria-label={t(locale, 'nav.label')}>
     <a href={`${base}#projects`}>{t(locale, 'nav.projects')}</a>
@@ -19,4 +20,5 @@ const base = home ? '' : `/${locale}/`;
     <a href={`${base}#contact`}>{t(locale, 'nav.contact')}</a>
   </nav>
   <LangSwitch locale={otherLocale(locale)} />
+  </div>
 </header>

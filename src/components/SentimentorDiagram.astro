@@ -1,0 +1,69 @@
+---
+// The simple architecture drawing on the Sentimentor card. The case study has the detailed one.
+// Labels stay in English in both languages, like the case-study diagrams.
+import type { Locale } from '../i18n/locale';
+import { t } from '../i18n/ui';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
+<div class="card-diagram">
+  <svg viewBox="-2 0 404 196" role="img" aria-label={t(locale, 'sentimentor.diagramAlt')}>
+    <defs>
+      <marker id="sd-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0.5 8 4 0 7.5z" class="head"></path>
+      </marker>
+    </defs>
+
+    <g class="wires">
+      <path d="M113 33h29"></path>
+      <path d="M258 33h28"></path>
+      <path d="M182 64v65"></path>
+      <path d="M218 130v-64"></path>
+      <path d="M251 152h35"></path>
+      <path d="M287 172h-34"></path>
+    </g>
+    <text class="wire-label" x="174" y="101" text-anchor="end">requests</text>
+    <text class="wire-label" x="226" y="101">results</text>
+
+    <g class="infra">
+      <rect x="1" y="4" width="111" height="58" rx="10"></rect>
+      <text class="name" x="56.5" y="30">YouTube API</text>
+      <text x="56.5" y="48">comments</text>
+    </g>
+
+    <g class="service">
+      <rect x="144" y="4" width="112" height="58" rx="10"></rect>
+      <text class="name" x="200" y="30">Handler</text>
+      <text x="200" y="48">Spring Boot service</text>
+    </g>
+
+    <g class="infra">
+      <path d="M288 13v40c0 5 25 9 55.5 9s55.5-4 55.5-9v-40"></path>
+      <ellipse cx="343.5" cy="13" rx="55.5" ry="9"></ellipse>
+      <text class="name" x="343.5" y="39">MongoDB</text>
+      <text x="343.5" y="55">database</text>
+    </g>
+
+    <g class="infra">
+      <rect x="1" y="132" width="249" height="60" rx="30"></rect>
+      <text class="name" x="125.5" y="158">ActiveMQ</text>
+      <text x="125.5" y="176">message queue</text>
+      <g class="messages">
+        <rect x="24" y="152" width="13" height="20" rx="3"></rect>
+        <rect x="43" y="152" width="13" height="20" rx="3"></rect>
+        <rect x="62" y="152" width="13" height="20" rx="3"></rect>
+        <rect x="176" y="152" width="13" height="20" rx="3"></rect>
+        <rect x="195" y="152" width="13" height="20" rx="3"></rect>
+        <rect x="214" y="152" width="13" height="20" rx="3"></rect>
+      </g>
+    </g>
+
+    <g class="service">
+      <rect x="288" y="133" width="111" height="58" rx="10"></rect>
+      <text class="name" x="343.5" y="159">Worker</text>
+      <text x="343.5" y="177">Spring AI service</text>
+    </g>
+  </svg>
+</div>

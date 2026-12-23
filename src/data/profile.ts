@@ -14,5 +14,4 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/ohad-green-4893a91/',
   github: 'https://github.com/ohadgreen',
   /** Switch to 'now' on 1 Jan 2027, then run `npm run capture`. */
-  availability: 'from-jan-2027' as 'from-jan-2027' | 'now',
 };

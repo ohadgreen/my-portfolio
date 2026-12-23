@@ -18,7 +18,7 @@ npm test           # unit tests, then browser tests (needs Google Chrome)
 
 | What | File |
 |---|---|
-| Name, headline, availability, links | `src/data/profile.ts` |
+| Name, headline, links | `src/data/profile.ts` |
 | "What I can build for you" | `src/data/services.ts` |
 | Experience and education | `src/data/experience.ts` |
 | Project cards and case studies | `src/content/projects/{en,he}/*.md` |
@@ -43,7 +43,3 @@ Every English string has a Hebrew twin next to it; change both.
 Cloudflare (a Worker that only serves static files) builds and publishes every push to `main`: build command `npm run build`, deploy command `npx wrangler deploy`. `wrangler.jsonc` tells it to publish `dist/`; the Node version comes from `.nvmrc`.
 
 The site's public address is set by the `SITE_URL` environment variable in Cloudflare (it feeds the sitemap, link previews and the CV's links). The fallback in `astro.config.mjs` is `https://ohadgreen-swe.dev`.
-
-## On 1 January 2027
-
-In `src/data/profile.ts`, change `availability: 'from-jan-2027'` to `availability: 'now'`. Both languages switch together. Then run `npm run capture` (the CV and link previews show availability too) and push.

@@ -3,6 +3,7 @@ import type { Locale } from '../i18n/locale';
 import { t } from '../i18n/ui';
 import { projectHue, type Project } from '../lib/projects';
 import ProjectMedia from './ProjectMedia.astro';
+import SentimentorDiagram from './SentimentorDiagram.astro';
 
 interface Props { project: Project; locale: Locale }
 const { project, locale } = Astro.props;
@@ -11,7 +12,10 @@ const caption = d.media.kind === 'images' && d.media.concept ? t(locale, 'xcaps.
 ---
 
 <article class="project" data-project={d.project} style={`--hue: ${projectHue[d.project]}`}>
-  <ProjectMedia media={d.media} caption={caption} />
+  <div class="visuals">
+    <ProjectMedia media={d.media} caption={caption} />
+    {d.project === 'sentimentor' && <SentimentorDiagram locale={locale} />}
+  </div>
   <div class="project-body">
     <h3><bdi>{d.title}</bdi></h3>
     {d.status === 'in-progress' && <p class="badge">{t(locale, 'xcaps.badge')}</p>}

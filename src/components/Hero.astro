@@ -14,7 +14,7 @@ const { locale } = Astro.props;
     <h1>{profile.name[locale]}</h1>
     <p class="hero-headline">{profile.headline[locale]}</p>
     <p class="hero-intro">{profile.intro[locale]}</p>
-    <p class="availability"><span class="dot" aria-hidden="true"></span>{t(locale, `availability.${profile.availability}`)}</p>
+    <p class="availability"><span class="dot" aria-hidden="true"></span>{t(locale, 'availability')}</p>
     <div class="actions">
       <a class="button primary" href="#contact">{t(locale, 'hero.cta.contact')}</a>
       <a class="button" href="/cv/Ohad-Green-CV.pdf" download>{t(locale, 'hero.cta.cv')}</a>
