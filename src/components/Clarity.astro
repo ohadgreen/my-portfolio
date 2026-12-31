@@ -1,0 +1,21 @@
+---
+// Session recordings and heatmaps. Runs only on the site's real address, so local runs,
+// tests and preview deployments are not recorded.
+import { clarityId } from '../data/analytics';
+
+const host = Astro.site!.hostname;
+---
+
+{
+  clarityId && (
+    <script is:inline define:vars={{ clarityId, host }}>
+      if (location.hostname === host) {
+        window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.clarity.ms/tag/${clarityId}`;
+        document.head.append(s);
+      }
+    </script>
+  )
+}

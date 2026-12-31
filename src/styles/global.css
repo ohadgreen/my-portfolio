@@ -207,6 +207,8 @@ a:hover { color: var(--sky); }
 .contact-links a span { font-weight: 600; }
 .contact-links a bdi { opacity: 0.9; overflow-wrap: anywhere; }
 .contact-links a:hover { border-color: #fff; }
+.contact .privacy { margin-block-start: 2rem; max-inline-size: 640px; font-size: 0.875rem; color: #e6f1fa; }
+.contact .privacy a { color: inherit; }
 .contact :focus-visible { outline-color: #fff; }
 
 /* Case study pages */

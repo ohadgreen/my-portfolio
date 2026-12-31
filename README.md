@@ -22,6 +22,7 @@ npm test           # unit tests, then browser tests (needs Google Chrome)
 | "What I can build for you" | `src/data/services.ts` |
 | Experience and education | `src/data/experience.ts` |
 | Project cards and case studies | `src/content/projects/{en,he}/*.md` |
+| Microsoft Clarity project ID | `src/data/analytics.ts` |
 | Buttons, section titles, labels | `src/i18n/ui.ts` |
 | Image descriptions on case studies | `src/lib/case-media.ts` |
 

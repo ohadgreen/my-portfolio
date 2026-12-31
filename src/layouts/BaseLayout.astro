@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/google-sans';
 import '../styles/global.css';
+import Clarity from '../components/Clarity.astro';
 import { dirOf, type Locale } from '../i18n/locale';
 
 interface Props {
@@ -41,6 +42,7 @@ const ogImage = new URL(`/og/${locale}.png`, Astro.site).href;
     <meta property="og:locale:alternate" content={locale === 'en' ? 'he_IL' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
+    <Clarity />
   </head>
   <body>
     <slot />
